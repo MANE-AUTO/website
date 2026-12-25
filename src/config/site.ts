@@ -4,12 +4,12 @@ export const siteConfig = {
   tagline: "Reliable Auto Diagnostics, Servicing & Fleet Maintenance in Lagos",
   description:
     "Full-service auto repair workshop in Yaba, Lagos providing computer fault scanning, routine servicing, AC repair, mechanical overhauls, and corporate fleet maintenance.",
-  url: "https://maneauto.com.ng", // TODO: Replace with your registered domain
+  url: "https://musibauazeez.com.ng", // TODO: Replace with your registered domain
   contact: {
     phoneDisplay: "0803 300 1735",
     phoneInternational: "+2348033001735",
     whatsappNumber: "2348033001735", // Digits only for wa.me links
-    fleetEmail: "fleets@maneauto.com.ng", // TODO: Replace with your custom domain email
+    fleetEmail: "workshopadmin@musibauazeez.com.ng", // TODO: Replace with your custom domain email
   },
   address: {
     street: "32 Imam Raimi Street, Makoko",
