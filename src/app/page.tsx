@@ -12,6 +12,7 @@ import {
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { CORE_SERVICES } from "@/data/services";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
+import { PartsExplainer } from "@/components/home/PartsExplainer";
 
 export default function HomePage() {
   const whatsappHeroUrl = getWhatsAppUrl(
@@ -21,9 +22,10 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero Section */}
+            {/* 1. Split Hero Section with Real Workshop Imagery */}
       <section className="relative bg-brand-charcoal text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-          <div className="max-w-3xl">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-gray-200 uppercase">
               <span className="h-2 w-2 rounded-full bg-brand-red" />
               Yaba, Lagos Mainland • Private & Fleet Auto Workshop
@@ -56,8 +58,28 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+
+          {/* Real Workshop Photo Frame */}
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl">
+              <img
+                src="/images/workshop/hero.jpg"
+                alt="Musibau Azeez Nigeria Enterprises auto repair bay in Yaba, Lagos"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4">
+                <p className="text-xs font-semibold text-white">
+                  32 Imam Raimi Street, Yaba, Lagos
+                </p>
+                <p className="text-[11px] text-gray-300">
+                  Modern OBD-II Diagnostics • Genuine Parts • Fleet Bay
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
+
 
       {/* 2. Enterprise Trust Strip */}
       <section className="border-b border-brand-border bg-brand-surface py-8">

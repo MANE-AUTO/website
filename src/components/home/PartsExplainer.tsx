@@ -1,0 +1,129 @@
+"use client";
+
+import { useState } from "react";
+import { AlertTriangle, CheckCircle2, MessageCircle, Wrench } from "lucide-react";
+import { CAR_PARTS_EXPLAINERS } from "@/data/parts";
+import { getWhatsAppUrl } from "@/config/site";
+
+export function PartsExplainer() {
+  const [activeId, setActiveId] = useState(CAR_PARTS_EXPLAINERS[0].id);
+  const activePart =
+    CAR_PARTS_EXPLAINERS.find((p) => p.id === activeId) ?? CAR_PARTS_EXPLAINERS[0];
+
+  const waUrl = getWhatsAppUrl(
+    `Hello MANE, I'm noticing warning signs related to my ${activePart.name}. I'd like to book an inspection.`
+  );
+
+  return (
+    <section className="bg-white py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
+            Know Your Vehicle
+          </span>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
+            Common Car Parts & Warning Signs on Lagos Roads
+          </h2>
+          <p className="mt-2.5 text-brand-slate">
+            Catching wear-and-tear early saves you from roadside breakdowns and expensive secondary damage.
+          </p>
+        </div>
+
+        {/* Selector Tabs */}
+        <div className="mt-8 flex flex-wrap gap-2.5">
+          {CAR_PARTS_EXPLAINERS.map((part) => {
+            const isActive = part.id === activePart.id;
+            return (
+              <button
+                key={part.id}
+                type="button"
+                onClick={() => setActiveId(part.id)}
+                className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
+                  isActive
+                    ? "bg-brand-red text-white shadow-xs"
+                    : "border border-brand-border bg-brand-surface text-brand-charcoal hover:border-brand-red/40"
+                }`}
+              >
+                {part.name}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Part Card */}
+        <div className="mt-8 grid overflow-hidden rounded-2xl border border-brand-border bg-brand-surface lg:grid-cols-12">
+          {/* Image Slot (Graceful fallback until you drop real part photos in) */}
+          <div className="relative flex min-h-[240px] items-center justify-center bg-brand-charcoal lg:col-span-5">
+            <img
+              src={activePart.image}
+              alt={activePart.name}
+              className="h-full w-full object-cover"
+              onError={(e) => {
+                // Hides broken image icon if photo hasn't been added yet
+                e.currentTarget.style.display = "none";
+              }}
+            />
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-gray-400">
+              <Wrench className="h-10 w-10 text-brand-red/70" />
+              <span className="mt-2 text-xs font-medium tracking-wider uppercase">
+                {activePart.category}
+              </span>
+            </div>
+          </div>
+
+          {/* Details */}
+          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+            <div>
+              <span className="inline-block rounded-full bg-brand-red/10 px-3 py-1 text-xs font-semibold text-brand-red">
+                {activePart.category}
+              </span>
+              <h3 className="mt-3 text-2xl font-bold text-brand-charcoal">
+                {activePart.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-brand-slate">
+                {activePart.whatItDoes}
+              </p>
+
+              <div className="mt-6">
+                <h4 className="flex items-center gap-2 text-sm font-bold text-brand-charcoal">
+                  <AlertTriangle className="h-4 w-4 text-brand-red" />
+                  Warning Signs to Watch For
+                </h4>
+                <ul className="mt-3 space-y-2">
+                  {activePart.warningSigns.map((sign) => (
+                    <li
+                      key={sign}
+                      className="flex items-start gap-2 text-sm text-brand-slate"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red" />
+                      <span>{sign}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-5 flex items-start gap-2 rounded-lg border border-brand-border bg-white p-3.5 text-sm text-brand-charcoal">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                <span>
+                  <strong>MANE Tip:</strong> {activePart.recommendedAction}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-red px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-red-hover"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Book {activePart.name} Inspection
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

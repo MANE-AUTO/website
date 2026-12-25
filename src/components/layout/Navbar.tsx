@@ -55,13 +55,14 @@ export function Navbar() {
           onClick={() => setMobileOpen(false)}
         >
           <Image
-            src="/images/logo.png"
+            src="/images/logo-icon.png"
             alt={`${siteConfig.name} Logo`}
             width={48}
             height={48}
             className="h-11 w-auto object-contain"
             priority
           />
+
           <div className="leading-tight">
             <span className="block text-sm font-extrabold tracking-tight text-brand-charcoal sm:text-base">
               MUSIBAU AZEEZ
