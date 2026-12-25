@@ -46,11 +46,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={jakarta.variable}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
-        <AutoRepairSchema />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <AutoRepairSchema />
       </body>
     </html>
   );

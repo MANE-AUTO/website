@@ -3,7 +3,7 @@ import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = 2026;
 
   return (
     <footer className="bg-brand-charcoal text-gray-300">
