@@ -13,6 +13,8 @@ import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { CORE_SERVICES } from "@/data/services";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { PartsExplainer } from "@/components/home/PartsExplainer";
+import { ClientMarquee } from "@/components/home/ClientMarquee";
+
 
 export default function HomePage() {
   const whatsappHeroUrl = getWhatsAppUrl(
@@ -82,23 +84,7 @@ export default function HomePage() {
 
 
       {/* 2. Enterprise Trust Strip */}
-      <section className="border-b border-brand-border bg-brand-surface py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-semibold tracking-widest text-brand-slate uppercase">
-            Trusted by Leading Corporate Fleets & Private Vehicle Owners Across Lagos
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            {siteConfig.corporateClients.map((client) => (
-              <span
-                key={client}
-                className="text-sm font-bold tracking-tight text-brand-charcoal/80 sm:text-base"
-              >
-                {client}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ClientMarquee />
 
       {/* 3. Core Services Grid */}
       <section className="bg-white py-16 sm:py-20">
@@ -151,6 +137,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 4. Parts Explainer */}
+      <PartsExplainer />
 
       {/* 4. Why Choose MANE */}
       <section className="border-y border-brand-border bg-brand-surface py-16 sm:py-20">
