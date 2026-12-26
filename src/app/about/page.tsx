@@ -80,8 +80,8 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-brand-border bg-brand-surface">
               <Image
-                src="/images/workshop/hero.jpg"
-                alt="Musibau Azeez Nigeria Enterprises workshop in Yaba, Lagos"
+                src="/images/workshop/yard.jpg"
+                alt="Musibau Azeez Nigeria Enterprises workshop yard in Yaba, Lagos with sedans, SUVs, and fleet vehicles"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
