@@ -53,8 +53,8 @@ export function PartsExplainer() {
 
         {/* Active Part Card */}
         <div className="mt-8 grid overflow-hidden rounded-2xl border border-brand-border bg-brand-surface lg:grid-cols-12">
-                    {/* Image Slot */}
-          <div className="relative flex min-h-[260px] items-center justify-center bg-brand-charcoal lg:col-span-5">
+        {/* Image Slot */}
+        <div className="relative flex min-h-[260px] items-center justify-center bg-brand-charcoal lg:col-span-5">
             {!failedImages[activePart.id] ? (
               <img
                 key={activePart.id}
@@ -62,7 +62,10 @@ export function PartsExplainer() {
                 alt={activePart.name}
                 className="h-full w-full object-cover"
                 onError={() =>
-                  setFailedImages((prev) => ({ ...prev, [activePart.id]: true }))
+                  setFailedImages((prev) => ({
+                    ...prev,
+                    [activePart.id]: true,
+                  }))
                 }
               />
             ) : (
@@ -74,7 +77,6 @@ export function PartsExplainer() {
               </div>
             )}
           </div>
-
 
           {/* Details */}
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">

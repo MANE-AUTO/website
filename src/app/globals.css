@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
   /* Brand Colors (MANE Logo) */
   --color-brand-red: #B22E27;
   --color-brand-red-hover: #8F221C;

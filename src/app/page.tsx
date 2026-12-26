@@ -5,11 +5,10 @@ import {
   ArrowRight,
   ShieldCheck,
   Clock,
-  Wrench,
   Building2,
   CheckCircle2,
 } from "lucide-react";
-import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { getWhatsAppUrl } from "@/config/site";
 import { CORE_SERVICES } from "@/data/services";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { PartsExplainer } from "@/components/home/PartsExplainer";

@@ -77,7 +77,10 @@ export function Navbar() {
         {/* Desktop Links */}
         <nav className="hidden items-center gap-7 md:flex" aria-label="Main Navigation">
           {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive =
+            link.href === "/"
+              ? pathname === "/"
+              : pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}
@@ -122,7 +125,10 @@ export function Navbar() {
         <div className="border-t border-brand-border bg-white px-4 pb-5 pt-3 md:hidden">
           <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
                 <Link
                   key={link.href}
