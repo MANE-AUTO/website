@@ -27,12 +27,7 @@ export default function HomePage() {
       <section className="relative bg-brand-charcoal text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-gray-200 uppercase">
-              <span className="h-2 w-2 rounded-full bg-brand-red" />
-              Yaba, Lagos Mainland • Private & Fleet Auto Workshop
-            </span>
-
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.12]">
+            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.12]">
               Accurate Diagnostics, Honest Estimates & Dependable Auto Repairs in Lagos.
             </h1>
 
