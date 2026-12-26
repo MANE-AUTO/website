@@ -122,15 +122,15 @@ export function QuoteTool() {
           onClick={() => setActiveTab("routine")}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition ${
             activeTab === "routine"
-              ? "border-brand-red bg-brand-red/5 ring-1 ring-brand-red"
-              : "border-brand-border bg-white hover:border-brand-charcoal/30"
+            ? "border-brand-red bg-[#FDF2F2] shadow-md ring-1 ring-brand-red"
+            : "border-brand-border bg-white shadow-sm hover:border-brand-charcoal/30"
           }`}
         >
           <div
             className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
               activeTab === "routine"
-                ? "bg-brand-red text-white"
-                : "bg-brand-surface text-brand-charcoal"
+              ? "bg-brand-red text-white"
+              : "bg-brand-surface text-brand-charcoal"
             }`}
           >
             <Calculator className="h-5 w-5" />
@@ -150,8 +150,8 @@ export function QuoteTool() {
           onClick={() => setActiveTab("triage")}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition ${
             activeTab === "triage"
-              ? "border-brand-red bg-brand-red/5 ring-1 ring-brand-red"
-              : "border-brand-border bg-white hover:border-brand-charcoal/30"
+            ? "border-brand-red bg-[#FDF2F2] shadow-md ring-1 ring-brand-red"
+            : "border-brand-border bg-white shadow-sm hover:border-brand-charcoal/30"
           }`}
         >
           <div

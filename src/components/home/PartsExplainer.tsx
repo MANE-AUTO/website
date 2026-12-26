@@ -7,6 +7,7 @@ import { getWhatsAppUrl } from "@/config/site";
 
 export function PartsExplainer() {
   const [activeId, setActiveId] = useState(CAR_PARTS_EXPLAINERS[0].id);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const activePart =
     CAR_PARTS_EXPLAINERS.find((p) => p.id === activeId) ?? CAR_PARTS_EXPLAINERS[0];
 
@@ -52,24 +53,28 @@ export function PartsExplainer() {
 
         {/* Active Part Card */}
         <div className="mt-8 grid overflow-hidden rounded-2xl border border-brand-border bg-brand-surface lg:grid-cols-12">
-          {/* Image Slot (Graceful fallback until you drop real part photos in) */}
-          <div className="relative flex min-h-[240px] items-center justify-center bg-brand-charcoal lg:col-span-5">
-            <img
-              src={activePart.image}
-              alt={activePart.name}
-              className="h-full w-full object-cover"
-              onError={(e) => {
-                // Hides broken image icon if photo hasn't been added yet
-                e.currentTarget.style.display = "none";
-              }}
-            />
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-gray-400">
-              <Wrench className="h-10 w-10 text-brand-red/70" />
-              <span className="mt-2 text-xs font-medium tracking-wider uppercase">
-                {activePart.category}
-              </span>
-            </div>
+                    {/* Image Slot */}
+          <div className="relative flex min-h-[260px] items-center justify-center bg-brand-charcoal lg:col-span-5">
+            {!failedImages[activePart.id] ? (
+              <img
+                key={activePart.id}
+                src={activePart.image}
+                alt={activePart.name}
+                className="h-full w-full object-cover"
+                onError={() =>
+                  setFailedImages((prev) => ({ ...prev, [activePart.id]: true }))
+                }
+              />
+            ) : (
+              <div className="flex flex-col items-center justify-center p-6 text-center text-gray-400">
+                <Wrench className="h-10 w-10 text-brand-red/70" />
+                <span className="mt-2 text-xs font-medium tracking-wider uppercase">
+                  {activePart.category}
+                </span>
+              </div>
+            )}
           </div>
+
 
           {/* Details */}
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
