@@ -7,8 +7,8 @@ export function Footer() {
 
   return (
     <footer className="bg-brand-charcoal text-gray-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Summary */}
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-white">
@@ -118,7 +118,7 @@ export function Footer() {
                 <Mail className="h-4 w-4 shrink-0 text-brand-red" />
                 <a
                   href={`mailto:${siteConfig.contact.fleetEmail}`}
-                  className="transition hover:text-white"
+                  className="break-all transition hover:text-white"
                 >
                   {siteConfig.contact.fleetEmail}
                 </a>
@@ -128,7 +128,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-6 text-xs text-gray-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-gray-800 pt-6 text-center text-xs text-gray-500 sm:mt-12 sm:flex-row sm:gap-4 sm:text-left">
           <p>
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>

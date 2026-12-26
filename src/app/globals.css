@@ -23,6 +23,7 @@ html {
 body {
   background-color: #ffffff;
   color: var(--color-brand-charcoal);
+  overflow-x: clip;
 }
 
 @keyframes marquee {

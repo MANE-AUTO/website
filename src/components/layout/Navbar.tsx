@@ -49,10 +49,10 @@ export function Navbar() {
       </div>
 
       {/* Main Navigation */}
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-18 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex min-w-0 items-center gap-2.5 sm:gap-3"
           onClick={() => setMobileOpen(false)}
         >
           <Image
@@ -60,15 +60,15 @@ export function Navbar() {
             alt={`${siteConfig.name} Logo`}
             width={48}
             height={48}
-            className="h-11 w-auto object-contain"
+            className="h-9 w-auto shrink-0 object-contain sm:h-11"
             priority
           />
 
-          <div className="leading-tight">
-            <span className="block text-sm font-extrabold tracking-tight text-brand-charcoal sm:text-base">
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate text-sm font-extrabold tracking-tight text-brand-charcoal sm:text-base">
               MUSIBAU AZEEZ
             </span>
-            <span className="block text-[11px] font-semibold tracking-wider text-brand-red uppercase">
+            <span className="block truncate text-[10px] font-semibold tracking-wider text-brand-red uppercase sm:text-[11px]">
               Nigeria Enterprises
             </span>
           </div>
