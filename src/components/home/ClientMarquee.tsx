@@ -1,18 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 interface ClientLogo {
   name: string;
   src: string;
+  width: number;
+  height: number;
 }
 
 const CORPORATE_CLIENTS: ClientLogo[] = [
-  { name: "APM Terminals", src: "/images/clients/apm-terminals.png" },
-  { name: "C&I Leasing Nigeria", src: "/images/clients/ci-leasing.png" },
-  { name: "PZ Cussons", src: "/images/clients/pz-cussons.png" },
-  { name: "Maersk Nigeria Ltd", src: "/images/clients/maersk.png" },
-  { name: "UTL Trustees", src: "/images/clients/utl-trustees.png" },
+  { name: "APM Terminals", src: "/images/clients/apm-terminals.png", width: 253, height: 60 },
+  { name: "C&I Leasing Nigeria", src: "/images/clients/ci-leasing.png", width: 200, height: 148 },
+  { name: "PZ Cussons", src: "/images/clients/pz-cussons.png", width: 213, height: 148 },
+  { name: "Maersk Nigeria Ltd", src: "/images/clients/maersk.png", width: 238, height: 58 },
+  { name: "UTL Trustees", src: "/images/clients/utl-trustees.png", width: 187, height: 51 },
 ];
 
 function LogoItem({ client }: { client: ClientLogo }) {
@@ -21,9 +24,12 @@ function LogoItem({ client }: { client: ClientLogo }) {
   return (
     <div className="flex h-12 shrink-0 items-center justify-center px-1.5 sm:h-16 sm:px-2">
       {!imgError ? (
-        <img
+        <Image
           src={client.src}
           alt={`${client.name} logo`}
+          width={client.width}
+          height={client.height}
+          sizes="165px"
           onError={() => setImgError(true)}
           className="max-h-9 w-auto max-w-[135px] object-contain transition duration-300 hover:scale-105 sm:max-h-11 sm:max-w-[165px]"
         />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Calculator,
   MessageCircle,
@@ -57,12 +58,16 @@ export default function HomePage() {
           {/* Real Workshop Photo Frame */}
           <div className="lg:col-span-5">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl sm:aspect-[4/3]">
-              <img
+              <Image
                 src="/images/workshop/hero.jpg"
                 alt="Musibau Azeez Nigeria Enterprises auto repair bay in Yaba, Lagos"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                preload
+                fetchPriority="high"
+                className="object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5 sm:p-4">
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5 sm:p-4">
                 <p className="text-xs font-semibold text-white">
                   32 Imam Raimi Street, Yaba, Lagos
                 </p>

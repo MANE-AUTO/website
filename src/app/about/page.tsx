@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ShieldCheck, Wrench, Users, Award, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
@@ -77,11 +78,13 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-brand-border bg-brand-surface">
-              <img
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-brand-border bg-brand-surface">
+              <Image
                 src="/images/workshop/hero.jpg"
                 alt="Musibau Azeez Nigeria Enterprises workshop in Yaba, Lagos"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
             </div>
           </div>

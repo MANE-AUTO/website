@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AlertTriangle, CheckCircle2, MessageCircle, Wrench } from "lucide-react";
 import { CAR_PARTS_EXPLAINERS } from "@/data/parts";
 import { getWhatsAppUrl } from "@/config/site";
@@ -56,11 +57,13 @@ export function PartsExplainer() {
           {/* Image Slot */}
           <div className="relative flex aspect-[16/10] items-center justify-center bg-brand-charcoal sm:aspect-auto sm:min-h-[260px] lg:col-span-5">
             {!failedImages[activePart.id] ? (
-              <img
+              <Image
                 key={activePart.id}
                 src={activePart.image}
                 alt={activePart.name}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
                 onError={() =>
                   setFailedImages((prev) => ({
                     ...prev,
