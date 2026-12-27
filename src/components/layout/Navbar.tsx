@@ -36,7 +36,7 @@ export function Navbar() {
               <span>{siteConfig.address.street}, {siteConfig.address.area}, {siteConfig.address.city}</span>
             </a>
             <span className="text-gray-500">|</span>
-            <span>Mon – Sat: Open from 8:00 AM</span>
+            <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
           </div>
           <a
             href={`tel:${siteConfig.contact.phoneInternational}`}
