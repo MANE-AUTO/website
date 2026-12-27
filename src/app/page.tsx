@@ -14,6 +14,7 @@ import { CORE_SERVICES } from "@/data/services";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { PartsExplainer } from "@/components/home/PartsExplainer";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
+import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
 
 export default function HomePage() {
@@ -105,24 +106,55 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          {/* Mobile Accordion */}
+          <div className="mt-6 sm:hidden">
+            <MobileAccordion
+              hideAbove="sm"
+              defaultOpenId={CORE_SERVICES[0].id}
+              items={CORE_SERVICES.slice(0, 6).map((service) => ({
+                id: service.id,
+                title: service.title,
+                icon: (
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                    <ServiceIcon name={service.iconName} className="h-4 w-4" />
+                  </div>
+                ),
+                content: (
+                  <div className="pt-1">
+                    <p className="text-sm leading-relaxed text-brand-slate">
+                      {service.shortDescription}
+                    </p>
+                    <Link
+                      href={`/services#${service.id}`}
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                    >
+                      Learn more <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                ),
+              }))}
+            />
+          </div>
+
+          {/* Desktop Grid */}
+          <div className="mt-10 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3">
             {CORE_SERVICES.slice(0, 6).map((service) => (
               <div
                 key={service.id}
-                className="flex flex-col justify-between rounded-xl border border-brand-border bg-white p-5 transition hover:border-brand-red/40 hover:shadow-md sm:p-6"
+                className="flex flex-col justify-between rounded-xl border border-brand-border bg-white p-6 transition hover:border-brand-red/40 hover:shadow-md"
               >
                 <div>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red sm:h-11 sm:w-11">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
                     <ServiceIcon name={service.iconName} className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-3.5 text-base font-bold text-brand-charcoal sm:mt-4 sm:text-lg">
+                  <h3 className="mt-4 text-lg font-bold text-brand-charcoal">
                     {service.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-brand-slate sm:mt-2">
+                  <p className="mt-2 text-sm leading-relaxed text-brand-slate">
                     {service.shortDescription}
                   </p>
                 </div>
-                <div className="mt-4 border-t border-brand-border/60 pt-3.5 sm:mt-5 sm:pt-4">
+                <div className="mt-5 border-t border-brand-border/60 pt-4">
                   <Link
                     href={`/services#${service.id}`}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
@@ -151,33 +183,73 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-6 md:grid-cols-3 md:gap-8">
-            <div className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
-              <ShieldCheck className="h-7 w-7 text-brand-red sm:h-8 sm:w-8" />
-              <h3 className="mt-3.5 text-base font-bold text-brand-charcoal sm:mt-4 sm:text-lg">
+          {/* Mobile Accordion */}
+          <div className="mt-6 md:hidden">
+            <MobileAccordion
+              defaultOpenId="diagnostics-first"
+              items={[
+                {
+                  id: "diagnostics-first",
+                  title: "Diagnostics Before Parts",
+                  icon: <ShieldCheck className="h-5 w-5 text-brand-red" />,
+                  content: (
+                    <p className="pt-1 text-sm leading-relaxed text-brand-slate">
+                      We pinpoint the exact root cause with modern scanning tools before recommending any replacement part.
+                    </p>
+                  ),
+                },
+                {
+                  id: "upfront-estimates",
+                  title: "Clear Upfront Estimates",
+                  icon: <CheckCircle2 className="h-5 w-5 text-brand-red" />,
+                  content: (
+                    <p className="pt-1 text-sm leading-relaxed text-brand-slate">
+                      You approve every job and parts grade before we pick up a wrench—no hidden charges on pickup.
+                    </p>
+                  ),
+                },
+                {
+                  id: "dependable-turnaround",
+                  title: "Dependable Turnaround",
+                  icon: <Clock className="h-5 w-5 text-brand-red" />,
+                  content: (
+                    <p className="pt-1 text-sm leading-relaxed text-brand-slate">
+                      Structured bay workflow in Yaba designed to get private cars and corporate vehicles back on the road on schedule.
+                    </p>
+                  ),
+                },
+              ]}
+            />
+          </div>
+
+          {/* Desktop Grid */}
+          <div className="mt-10 hidden gap-6 md:grid md:grid-cols-3 md:gap-8">
+            <div className="rounded-xl border border-brand-border bg-white p-6">
+              <ShieldCheck className="h-8 w-8 text-brand-red" />
+              <h3 className="mt-4 text-lg font-bold text-brand-charcoal">
                 Diagnostics Before Parts
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-brand-slate sm:mt-2">
+              <p className="mt-2 text-sm leading-relaxed text-brand-slate">
                 We pinpoint the exact root cause with modern scanning tools before recommending any replacement part.
               </p>
             </div>
 
-            <div className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
-              <CheckCircle2 className="h-7 w-7 text-brand-red sm:h-8 sm:w-8" />
-              <h3 className="mt-3.5 text-base font-bold text-brand-charcoal sm:mt-4 sm:text-lg">
+            <div className="rounded-xl border border-brand-border bg-white p-6">
+              <CheckCircle2 className="h-8 w-8 text-brand-red" />
+              <h3 className="mt-4 text-lg font-bold text-brand-charcoal">
                 Clear Upfront Estimates
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-brand-slate sm:mt-2">
+              <p className="mt-2 text-sm leading-relaxed text-brand-slate">
                 You approve every job and parts grade before we pick up a wrench—no hidden charges on pickup.
               </p>
             </div>
 
-            <div className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
-              <Clock className="h-7 w-7 text-brand-red sm:h-8 sm:w-8" />
-              <h3 className="mt-3.5 text-base font-bold text-brand-charcoal sm:mt-4 sm:text-lg">
+            <div className="rounded-xl border border-brand-border bg-white p-6">
+              <Clock className="h-8 w-8 text-brand-red" />
+              <h3 className="mt-4 text-lg font-bold text-brand-charcoal">
                 Dependable Turnaround
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-brand-slate sm:mt-2">
+              <p className="mt-2 text-sm leading-relaxed text-brand-slate">
                 Structured bay workflow in Yaba designed to get private cars and corporate vehicles back on the road on schedule.
               </p>
             </div>

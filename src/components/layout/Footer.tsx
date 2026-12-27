@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
 export function Footer() {
   const currentYear = 2026;
@@ -27,8 +28,111 @@ export function Footer() {
             </a>
           </div>
 
-          {/* Quick Links */}
-          <div>
+          {/* Mobile Collapsible Footer Sections */}
+          <MobileAccordion
+            variant="dark"
+            items={[
+              {
+                id: "footer-links",
+                title: "Quick Links",
+                content: (
+                  <ul className="space-y-2.5 pt-1 text-sm">
+                    <li>
+                      <Link href="/services" className="transition hover:text-white">
+                        Workshop Services
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/quote" className="transition hover:text-white">
+                        Pre-Visit Quote & Triage
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/fleet" className="transition hover:text-white">
+                        Corporate & Fleet Services
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/articles" className="transition hover:text-white">
+                        Articles & Guides
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/about" className="transition hover:text-white">
+                        About Our Workshop
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/contact" className="transition hover:text-white">
+                        Contact & Directions
+                      </Link>
+                    </li>
+                  </ul>
+                ),
+              },
+              {
+                id: "footer-hours",
+                title: "Workshop Hours",
+                content: (
+                  <ul className="space-y-2.5 pt-1 text-sm">
+                    {siteConfig.hours.map((item) => (
+                      <li key={item.days} className="flex items-start gap-2.5">
+                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                        <div>
+                          <span className="block font-medium text-white">{item.days}</span>
+                          <span className="text-gray-400">{item.time}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+              {
+                id: "footer-contact",
+                title: "Visit or Reach Us",
+                content: (
+                  <ul className="space-y-3 pt-1 text-sm">
+                    <li className="flex items-start gap-2.5">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                      <div>
+                        <p>{siteConfig.address.full}</p>
+                        <a
+                          href={siteConfig.address.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red hover:underline"
+                        >
+                          Open in Google Maps
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <Phone className="h-4 w-4 shrink-0 text-brand-red" />
+                      <a
+                        href={`tel:${siteConfig.contact.phoneInternational}`}
+                        className="transition hover:text-white"
+                      >
+                        {siteConfig.contact.phoneDisplay}
+                      </a>
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <Mail className="h-4 w-4 shrink-0 text-brand-red" />
+                      <a
+                        href={`mailto:${siteConfig.contact.fleetEmail}`}
+                        className="break-all transition hover:text-white"
+                      >
+                        {siteConfig.contact.fleetEmail}
+                      </a>
+                    </li>
+                  </ul>
+                ),
+              },
+            ]}
+          />
+
+          {/* Quick Links (Desktop) */}
+          <div className="hidden md:block">
             <h3 className="text-sm font-semibold tracking-wider text-white uppercase">
               Quick Links
             </h3>
@@ -66,8 +170,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Opening Hours */}
-          <div>
+          {/* Opening Hours (Desktop) */}
+          <div className="hidden md:block">
             <h3 className="text-sm font-semibold tracking-wider text-white uppercase">
               Workshop Hours
             </h3>
@@ -84,8 +188,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Location (Strict NAP) */}
-          <div>
+          {/* Contact & Location (Strict NAP, Desktop) */}
+          <div className="hidden md:block">
             <h3 className="text-sm font-semibold tracking-wider text-white uppercase">
               Visit or Reach Us
             </h3>

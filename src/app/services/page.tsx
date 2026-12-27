@@ -4,6 +4,7 @@ import { CheckCircle2, MessageCircle, Calculator } from "lucide-react";
 import { CORE_SERVICES } from "@/data/services";
 import { getWhatsAppUrl } from "@/config/site";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
+import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
 export const metadata: Metadata = {
   title: "Auto Repair Services in Yaba, Lagos",
@@ -27,8 +28,66 @@ export default function ServicesPage() {
       </section>
 
       {/* Detailed Service Cards */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        {/* Mobile Accordion */}
+        <MobileAccordion
+          defaultOpenId={CORE_SERVICES[0].id}
+          syncHash
+          items={CORE_SERVICES.map((service) => {
+            const waUrl = getWhatsAppUrl(
+              `Hello MANE, I'd like to inquire about ${service.title} for my vehicle.`
+            );
+
+            return {
+              id: service.id,
+              title: service.title,
+              icon: (
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                  <ServiceIcon name={service.iconName} className="h-4 w-4" />
+                </div>
+              ),
+              content: (
+                <div className="pt-1">
+                  <p className="text-sm leading-relaxed text-brand-slate">
+                    {service.shortDescription}
+                  </p>
+                  <ul className="mt-3.5 space-y-2">
+                    {service.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2 text-sm text-brand-charcoal"
+                      >
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-red" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 flex flex-col gap-2.5 border-t border-brand-border pt-4">
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-red px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-red-hover"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Inquire on WhatsApp
+                    </a>
+                    <Link
+                      href="/quote"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand-border px-4 py-2.5 text-sm font-semibold text-brand-charcoal transition hover:bg-brand-surface"
+                    >
+                      <Calculator className="h-4 w-4 text-brand-red" />
+                      Get Estimate
+                    </Link>
+                  </div>
+                </div>
+              ),
+            };
+          })}
+        />
+
+        {/* Desktop Grid */}
+        <div className="hidden gap-8 md:grid md:grid-cols-2">
           {CORE_SERVICES.map((service) => {
             const waUrl = getWhatsAppUrl(
               `Hello MANE, I'd like to inquire about ${service.title} for my vehicle.`

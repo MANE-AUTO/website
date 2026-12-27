@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
 export const metadata: Metadata = {
   title: "Corporate & Fleet Maintenance in Lagos",
@@ -132,17 +133,43 @@ export default function FleetPage() {
       </section>
 
       {/* Benefits Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
             Built for Procurement & Fleet Accountability
           </h2>
-          <p className="mt-2.5 text-brand-slate">
+          <p className="mt-2 text-sm text-brand-slate sm:mt-2.5 sm:text-base">
             No guesswork, no unapproved parts swaps, and no opaque billing.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+        {/* Mobile Accordion */}
+        <div className="mt-6 sm:hidden">
+          <MobileAccordion
+            hideAbove="sm"
+            defaultOpenId={FLEET_BENEFITS[0].title}
+            items={FLEET_BENEFITS.map((item) => {
+              const Icon = item.icon;
+              return {
+                id: item.title,
+                title: item.title,
+                icon: (
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                ),
+                content: (
+                  <p className="pt-1 text-sm leading-relaxed text-brand-slate">
+                    {item.description}
+                  </p>
+                ),
+              };
+            })}
+          />
+        </div>
+
+        {/* Desktop Grid */}
+        <div className="mt-10 hidden gap-6 sm:grid sm:grid-cols-2">
           {FLEET_BENEFITS.map((item) => {
             const Icon = item.icon;
             return (

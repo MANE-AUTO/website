@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, Wrench, Users, Award, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
 export const metadata: Metadata = {
   title: "About Our Yaba Auto Workshop",
@@ -92,12 +93,35 @@ export default function AboutPage() {
       </section>
 
       {/* Core Standards */}
-      <section className="border-y border-brand-border bg-brand-surface py-16">
+      <section className="border-y border-brand-border bg-brand-surface py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
             How We Work
           </h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+          {/* Mobile Accordion */}
+          <div className="mt-6 sm:hidden">
+            <MobileAccordion
+              hideAbove="sm"
+              defaultOpenId={CORE_VALUES[0].title}
+              items={CORE_VALUES.map((val) => {
+                const Icon = val.icon;
+                return {
+                  id: val.title,
+                  title: val.title,
+                  icon: <Icon className="h-5 w-5 text-brand-red" />,
+                  content: (
+                    <p className="pt-1 text-sm leading-relaxed text-brand-slate">
+                      {val.description}
+                    </p>
+                  ),
+                };
+              })}
+            />
+          </div>
+
+          {/* Desktop Grid */}
+          <div className="mt-8 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
             {CORE_VALUES.map((val) => {
               const Icon = val.icon;
               return (
