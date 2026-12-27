@@ -111,7 +111,7 @@ export default function HomePage() {
             <MobileAccordion
               hideAbove="sm"
               defaultOpenId={CORE_SERVICES[0].id}
-              items={CORE_SERVICES.slice(0, 6).map((service) => ({
+              items={CORE_SERVICES.map((service) => ({
                 id: service.id,
                 title: service.title,
                 icon: (
@@ -138,32 +138,55 @@ export default function HomePage() {
 
           {/* Desktop Grid */}
           <div className="mt-10 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_SERVICES.slice(0, 6).map((service) => (
-              <div
-                key={service.id}
-                className="flex flex-col justify-between rounded-xl border border-brand-border bg-white p-6 transition hover:border-brand-red/40 hover:shadow-md"
-              >
-                <div>
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
-                    <ServiceIcon name={service.iconName} className="h-5 w-5" />
+            {CORE_SERVICES.map((service, idx) => {
+              const isFeaturedLast = idx === CORE_SERVICES.length - 1;
+              return (
+                <div
+                  key={service.id}
+                  className={`flex flex-col justify-between rounded-xl border border-brand-border bg-white p-6 transition hover:border-brand-red/40 hover:shadow-md ${
+                    isFeaturedLast
+                      ? "sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-8"
+                      : ""
+                  }`}
+                >
+                  <div className={isFeaturedLast ? "lg:flex lg:items-center lg:gap-5" : ""}>
+                    <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                      <ServiceIcon name={service.iconName} className="h-5 w-5" />
+                    </div>
+                    <div className={isFeaturedLast ? "mt-4 lg:mt-0" : ""}>
+                      <h3
+                        className={`text-lg font-bold text-brand-charcoal ${
+                          isFeaturedLast ? "" : "mt-4"
+                        }`}
+                      >
+                        {service.title}
+                      </h3>
+                      <p
+                        className={`mt-2 text-sm leading-relaxed text-brand-slate ${
+                          isFeaturedLast ? "lg:mt-1 lg:max-w-2xl" : ""
+                        }`}
+                      >
+                        {service.shortDescription}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-brand-charcoal">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-slate">
-                    {service.shortDescription}
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-brand-border/60 pt-4">
-                  <Link
-                    href={`/services#${service.id}`}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                  <div
+                    className={
+                      isFeaturedLast
+                        ? "mt-5 shrink-0 border-t border-brand-border/60 pt-4 lg:mt-0 lg:border-t-0 lg:pt-0"
+                        : "mt-5 border-t border-brand-border/60 pt-4"
+                    }
                   >
-                    Learn more <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                    <Link
+                      href={`/services#${service.id}`}
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                    >
+                      Learn more <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
