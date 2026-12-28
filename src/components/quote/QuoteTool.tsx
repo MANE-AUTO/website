@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   Calculator,
   Wrench,
@@ -9,6 +9,7 @@ import {
   Clock,
   Info,
   Mail,
+  AlertCircle,
 } from "lucide-react";
 import {
   ROUTINE_ESTIMATES,
@@ -50,10 +51,35 @@ export function QuoteTool() {
 
   // Tier 2 State
   const [triageVehicle, setTriageVehicle] = useState("");
+  const [triageError, setTriageError] = useState<string | null>(null);
+  const triageVehicleRef = useRef<HTMLInputElement>(null);
   const [faultCategory, setFaultCategory] = useState(FAULT_CATEGORIES[0]);
   const [symptoms, setSymptoms] = useState("");
   const [drivable, setDrivable] = useState<"yes" | "tow" | "unsure">("yes");
   const [isFleet, setIsFleet] = useState(false);
+
+  const validateTriage = (): boolean => {
+    const trimmed = triageVehicle.trim();
+    if (trimmed.length < 3) {
+      setTriageError(
+        "Please enter your vehicle make, model, and year (e.g., 2015 Toyota Sienna)."
+      );
+      triageVehicleRef.current?.focus();
+      return false;
+    }
+    setTriageError(null);
+    return true;
+  };
+
+  const handleTriageWhatsApp = () => {
+    if (!validateTriage()) return;
+    window.open(getWhatsAppUrl(triageMessage), "_blank", "noopener,noreferrer");
+  };
+
+  const handleTriageEmail = () => {
+    if (!validateTriage()) return;
+    window.location.href = triageEmailHref;
+  };
 
   const toggleService = (id: string) => {
     setSelectedIds((prev) =>
@@ -359,13 +385,36 @@ export function QuoteTool() {
                 Vehicle Make, Model & Year *
               </label>
               <input
+                ref={triageVehicleRef}
                 id="triage-vehicle"
                 type="text"
+                required
+                aria-invalid={Boolean(triageError)}
+                aria-describedby={triageError ? "triage-vehicle-error" : undefined}
                 value={triageVehicle}
-                onChange={(e) => setTriageVehicle(e.target.value)}
+                onChange={(e) => {
+                  setTriageVehicle(e.target.value);
+                  if (triageError && e.target.value.trim().length >= 3) {
+                    setTriageError(null);
+                  }
+                }}
                 placeholder="e.g., 2015 Toyota Sienna"
-                className="mt-2 w-full rounded-lg border border-brand-border px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
+                className={`mt-2 w-full rounded-lg border px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:outline-none focus:ring-1 ${
+                  triageError
+                    ? "border-brand-red bg-brand-red/5 focus:border-brand-red focus:ring-brand-red"
+                    : "border-brand-border focus:border-brand-red focus:ring-brand-red"
+                }`}
               />
+              {triageError && (
+                <p
+                  id="triage-vehicle-error"
+                  role="alert"
+                  className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-brand-red"
+                >
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span>{triageError}</span>
+                </p>
+              )}
             </div>
 
             <div>
@@ -445,24 +494,24 @@ export function QuoteTool() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3.5 border-t border-brand-border pt-6">
-            <a
-              href={getWhatsAppUrl(triageMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-red-hover"
+          <div className="mt-8 flex flex-col gap-3 border-t border-brand-border pt-6 sm:flex-row sm:flex-wrap sm:gap-3.5">
+            <button
+              type="button"
+              onClick={handleTriageWhatsApp}
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-red-hover sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" />
               Send Triage via WhatsApp
-            </a>
+            </button>
 
-            <a
-              href={triageEmailHref}
-              className="inline-flex items-center gap-2 rounded-lg border border-brand-border bg-white px-6 py-3 text-sm font-semibold text-brand-charcoal transition hover:bg-brand-surface"
+            <button
+              type="button"
+              onClick={handleTriageEmail}
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-brand-border bg-white px-6 py-3 text-sm font-semibold text-brand-charcoal transition hover:bg-brand-surface sm:w-auto"
             >
               <Mail className="h-4 w-4 text-brand-red" />
               Email to Fleet Desk
-            </a>
+            </button>
           </div>
         </div>
       )}
