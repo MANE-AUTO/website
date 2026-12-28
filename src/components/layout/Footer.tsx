@@ -232,11 +232,19 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-gray-800 pt-6 text-center text-xs text-gray-500 sm:mt-12 sm:flex-row sm:gap-4 sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 text-center text-xs text-gray-500 sm:mt-12 sm:flex-row sm:gap-4 sm:text-left">
           <p>
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <p>Yaba, Lagos Mainland • Private Vehicles & Corporate Fleets</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="transition hover:text-gray-300">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link href="/terms" className="transition hover:text-gray-300">
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

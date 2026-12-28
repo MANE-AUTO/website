@@ -11,11 +11,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/articles",
     "/about",
     "/contact",
+    "/privacy",
+    "/terms",
   ].map((route) => ({
     url: `${siteConfig.url}${route}`,
     lastModified: new Date(),
-    changeFrequency: route === "" || route === "/articles" ? ("weekly" as const) : ("monthly" as const),
-    priority: route === "" ? 1.0 : route === "/services" || route === "/quote" ? 0.9 : 0.8,
+    changeFrequency:
+      route === "" || route === "/articles"
+        ? ("weekly" as const)
+        : route === "/privacy" || route === "/terms"
+        ? ("yearly" as const)
+        : ("monthly" as const),
+    priority:
+      route === ""
+        ? 1.0
+        : route === "/services" || route === "/quote"
+        ? 0.9
+        : route === "/privacy" || route === "/terms"
+        ? 0.3
+        : 0.8,
   }));
 
   const articleRoutes = ARTICLES.map((article) => ({
