@@ -32,7 +32,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 transition hover:text-white"
             >
-              <MapPin className="h-3.5 w-3.5 text-brand-red" />
+              <MapPin className="h-3.5 w-3.5 text-brand-red-light" />
               <span>{siteConfig.address.street}, {siteConfig.address.area}, {siteConfig.address.city}</span>
             </a>
             <span className="text-gray-500">|</span>
@@ -40,9 +40,9 @@ export function Navbar() {
           </div>
           <a
             href={`tel:${siteConfig.contact.phoneInternational}`}
-            className="flex items-center gap-1.5 font-medium text-white transition hover:text-brand-red"
+            className="flex items-center gap-1.5 font-medium text-white transition hover:text-brand-red-light"
           >
-            <Phone className="h-3.5 w-3.5 text-brand-red" />
+            <Phone className="h-3.5 w-3.5 text-brand-red-light" />
             <span>{siteConfig.contact.phoneDisplay}</span>
           </a>
         </div>

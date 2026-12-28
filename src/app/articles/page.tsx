@@ -15,7 +15,7 @@ export default function ArticlesPage() {
       {/* Header */}
       <section className="bg-brand-charcoal py-14 text-white sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red uppercase">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red-light uppercase">
             <BookOpen className="h-4 w-4" />
             News & Maintenance Guides
           </div>

@@ -285,7 +285,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-brand-charcoal p-6 text-white sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red uppercase">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red-light uppercase">
                 <Building2 className="h-4 w-4" />
                 Corporate & Fleet Maintenance
               </div>

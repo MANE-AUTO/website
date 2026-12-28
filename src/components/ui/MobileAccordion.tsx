@@ -107,7 +107,13 @@ export function MobileAccordion({
 
               <ChevronDown
                 className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-brand-red" : isDark ? "text-gray-400" : "text-brand-slate"
+                  isOpen
+                    ? isDark
+                      ? "rotate-180 text-brand-red-light"
+                      : "rotate-180 text-brand-red"
+                    : isDark
+                    ? "text-gray-400"
+                    : "text-brand-slate"
                 }`}
               />
             </button>

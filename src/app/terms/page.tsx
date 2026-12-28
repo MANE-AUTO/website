@@ -14,7 +14,7 @@ export default function TermsPage() {
       {/* Header */}
       <section className="bg-brand-charcoal py-12 text-white sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red uppercase">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red-light uppercase">
             <FileText className="h-4 w-4" />
             Workshop & Website Terms
           </div>

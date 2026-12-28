@@ -77,7 +77,7 @@ export function Footer() {
                   <ul className="space-y-2.5 pt-1 text-sm">
                     {siteConfig.hours.map((item) => (
                       <li key={item.days} className="flex items-start gap-2.5">
-                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
                         <div>
                           <span className="block font-medium text-white">{item.days}</span>
                           <span className="text-gray-400">{item.time}</span>
@@ -93,14 +93,14 @@ export function Footer() {
                 content: (
                   <ul className="space-y-3 pt-1 text-sm">
                     <li className="flex items-start gap-2.5">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
                       <div>
                         <p>{siteConfig.address.full}</p>
                         <a
                           href={siteConfig.address.googleMapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red hover:underline"
+                          className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red-light hover:underline"
                         >
                           Open in Google Maps
                           <ExternalLink className="h-3 w-3" />
@@ -108,7 +108,7 @@ export function Footer() {
                       </div>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <Phone className="h-4 w-4 shrink-0 text-brand-red" />
+                      <Phone className="h-4 w-4 shrink-0 text-brand-red-light" />
                       <a
                         href={`tel:${siteConfig.contact.phoneInternational}`}
                         className="transition hover:text-white"
@@ -117,7 +117,7 @@ export function Footer() {
                       </a>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <Mail className="h-4 w-4 shrink-0 text-brand-red" />
+                      <Mail className="h-4 w-4 shrink-0 text-brand-red-light" />
                       <a
                         href={`mailto:${siteConfig.contact.fleetEmail}`}
                         className="break-all transition hover:text-white"
@@ -178,7 +178,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               {siteConfig.hours.map((item) => (
                 <li key={item.days} className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
                   <div>
                     <span className="block font-medium text-white">{item.days}</span>
                     <span className="text-gray-400">{item.time}</span>
@@ -195,14 +195,14 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
                 <div>
                   <p>{siteConfig.address.full}</p>
                   <a
                     href={siteConfig.address.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red hover:underline"
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red-light hover:underline"
                   >
                     Open in Google Maps
                     <ExternalLink className="h-3 w-3" />
@@ -210,7 +210,7 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-brand-red" />
+                <Phone className="h-4 w-4 shrink-0 text-brand-red-light" />
                 <a
                   href={`tel:${siteConfig.contact.phoneInternational}`}
                   className="transition hover:text-white"
@@ -219,7 +219,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-brand-red" />
+                <Mail className="h-4 w-4 shrink-0 text-brand-red-light" />
                 <a
                   href={`mailto:${siteConfig.contact.fleetEmail}`}
                   className="break-all transition hover:text-white"
@@ -232,16 +232,16 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 text-center text-xs text-gray-500 sm:mt-12 sm:flex-row sm:gap-4 sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 text-center text-xs text-gray-400 sm:mt-12 sm:flex-row sm:gap-4 sm:text-left">
           <p>
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <Link href="/privacy" className="transition hover:text-gray-300">
+            <Link href="/privacy" className="transition hover:text-white">
               Privacy Policy
             </Link>
             <span aria-hidden="true">•</span>
-            <Link href="/terms" className="transition hover:text-gray-300">
+            <Link href="/terms" className="transition hover:text-white">
               Terms &amp; Conditions
             </Link>
           </div>

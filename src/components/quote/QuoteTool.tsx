@@ -285,7 +285,7 @@ export function QuoteTool() {
           {/* Right: Live Estimate Summary */}
           <div className="lg:col-span-5">
             <div className="sticky top-28 rounded-2xl border border-brand-border bg-brand-charcoal p-6 text-white shadow-sm">
-              <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
+              <span className="text-xs font-semibold tracking-wider text-brand-red-light uppercase">
                 Pre-Visit Ballpark Estimate
               </span>
               <p className="mt-1 text-xs text-gray-400">
@@ -318,7 +318,7 @@ export function QuoteTool() {
               </div>
 
               <div className="mt-4 flex items-start gap-2 rounded-lg bg-white/5 p-3 text-xs leading-relaxed text-gray-300">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
                 <span>
                   Ranges are estimates based on standard parts grades. Final pricing is confirmed upfront after physical inspection.
                 </span>

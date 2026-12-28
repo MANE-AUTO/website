@@ -58,7 +58,7 @@ export default function FleetPage() {
       <section className="bg-brand-charcoal py-10 text-white sm:py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red uppercase">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-red-light uppercase">
               <Building2 className="h-4 w-4" />
               Corporate & Fleet Solutions
             </div>
