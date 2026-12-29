@@ -84,10 +84,10 @@ export default function PrivacyPolicyPage() {
 
           <div>
             <h2 className="text-xl font-bold text-brand-charcoal">
-              5. Cookies
+              5. Cookies &amp; Analytics
             </h2>
             <p className="mt-2.5">
-              This website does not set advertising or cross-site tracking cookies. Essential technical data may be processed by our hosting provider to keep the site fast and secure.
+              We use <strong className="text-brand-charcoal">Google Analytics 4 (GA4)</strong> to understand aggregate website traffic—such as which service pages and articles are most helpful to Lagos drivers. GA4 uses analytics cookies to measure visits and page performance without identifying you personally. You can control or disable cookies at any time through your browser settings.
             </p>
           </div>
 
