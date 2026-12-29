@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
@@ -65,6 +67,8 @@ export default function RootLayout({
         <Footer />
         <FloatingWhatsApp />
         <AutoRepairSchema />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
