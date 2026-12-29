@@ -27,7 +27,7 @@ export const siteConfig = {
   corporateClients: [
     "APM Terminals",
     "C&I Leasing Nigeria",
-    "Dubril Oil",
+    "Dubri Oil",
     "Maersk Nigeria Ltd",
     "UTL Trustees",
   ],

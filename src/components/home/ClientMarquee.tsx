@@ -13,7 +13,7 @@ interface ClientLogo {
 const CORPORATE_CLIENTS: ClientLogo[] = [
   { name: "APM Terminals", src: "/images/clients/apm-terminals.png", width: 253, height: 60 },
   { name: "C&I Leasing Nigeria", src: "/images/clients/ci-leasing.png", width: 200, height: 148 },
-  { name: "Dubril Oil", src: "/images/clients/dubril-oil.png", width: 200, height: 80 },
+  { name: "Dubri Oil", src: "/images/clients/dubri-oil.png", width: 200, height: 80 },
   { name: "Maersk Nigeria Ltd", src: "/images/clients/maersk.png", width: 238, height: 58 },
   { name: "UTL Trustees", src: "/images/clients/utl-trustees.png", width: 187, height: 51 },
 ];
