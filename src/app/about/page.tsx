@@ -77,11 +77,24 @@ const GROWTH = [
   { from: "11", to: "40+", unit: "staff, interns & apprentices", fromLabel: "In 2006", toLabel: "Today" },
 ];
 
-const BRANDS = ["Toyota", "Lexus", "Mercedes-Benz", "BMW", "Land Rover", "Chevrolet", "& many more"];
+const BRANDS = [
+  "Toyota",
+  "Lexus",
+  "Honda",
+  "Hyundai",
+  "Mitsubishi",
+  "Nissan",
+  "Mercedes-Benz",
+  "BMW",
+  "Land Rover",
+  "Chevrolet",
+  "& many more",
+];
 
 const VEHICLE_TYPES = [
   { icon: Briefcase, label: "Executive SUVs" },
   { icon: Car, label: "Sedans" },
+  { icon: Truck, label: "Pickups" },
   { icon: Bus, label: "Staff buses (18- & 30-seater)" },
   { icon: Gauge, label: "Sports cars" },
   { icon: Truck, label: "Trucks" },
@@ -173,20 +186,14 @@ export default function AboutPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-sm lg:max-w-none">
-              <div className="relative aspect-[818/920] overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_35%,#FBFAF8_0%,#EFEBE6_55%,#E4DDD5_100%)]">
-                <div className="absolute inset-x-0 top-[6.5%] bottom-0">
-                  <Image
-                    src="/images/ceo-portrait.png"
-                    alt="Musibau Adewale Azeez, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
-                    fill
-                    preload
-                    sizes="(max-width: 1024px) 384px, 40vw"
-                    className="object-contain object-bottom drop-shadow-[0_10px_24px_rgba(30,32,34,0.18)]"
-                  />
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-[#E4DDD5]/70 to-transparent"
+              <div className="relative aspect-[880/960] overflow-hidden rounded-2xl bg-[#E8E2DA]">
+                <Image
+                  src="/images/ceo-portrait.jpg"
+                  alt="Musibau Adewale Azeez, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
+                  fill
+                  preload
+                  sizes="(max-width: 1024px) 384px, 40vw"
+                  className="object-cover object-top"
                 />
               </div>
               <div className="absolute -bottom-5 left-4 right-4 rounded-xl border border-brand-border bg-white px-5 py-4 shadow-lg sm:left-6 sm:right-auto">
