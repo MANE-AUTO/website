@@ -43,12 +43,12 @@ const TIMELINE = [
   {
     year: "1992",
     title: "One Mechanic, One Promise",
-    body: "Musibau Adewale Azeez begins working independently and in partnership, building a reputation one honest repair at a time. No big signboard, just good work that customers kept recommending.",
+    body: "Musibau Adewale Azeez starts out taking panel beating and mechanical repair jobs on his own and through local partnerships. With no flashy signboard, he builds his reputation strictly on reliable repairs and word-of-mouth.",
   },
   {
     year: "1999",
     title: "The First Big Corporate Trust",
-    body: "C&I Leasing appoints him as a major maintenance vendor. Keeping a leasing fleet on the road means no room for guesswork, and that discipline became the backbone of how we work today.",
+    body: "C&I Leasing appoints him as a major maintenance vendor. Keeping a leasing fleet on the road leaves no room for guesswork, and that discipline becomes the backbone of how we work today.",
   },
   {
     year: "2005",
@@ -63,7 +63,7 @@ const TIMELINE = [
   {
     year: "2006 – 2025",
     title: "Two Decades of Steady Growth",
-    body: "Over 15 major companies trust MANE with executive SUVs, sedans, staff movement buses, 18 and 30-seater fleets, sports cars and trucks, alongside a growing base of private car owners across Lagos.",
+    body: "Over 15 major companies trust MANE with executive SUVs, sedans, staff movement buses, 18- and 30-seater fleets, sports cars and trucks, alongside a growing base of private car owners across Lagos.",
   },
   {
     year: "2026",
@@ -82,7 +82,7 @@ const BRANDS = ["Toyota", "Lexus", "Mercedes-Benz", "BMW", "Land Rover", "Chevro
 const VEHICLE_TYPES = [
   { icon: Briefcase, label: "Executive SUVs" },
   { icon: Car, label: "Sedans" },
-  { icon: Bus, label: "Staff buses (18 & 30-seater)" },
+  { icon: Bus, label: "Staff buses (18- & 30-seater)" },
   { icon: Gauge, label: "Sports cars" },
   { icon: Truck, label: "Trucks" },
 ];
@@ -201,22 +201,22 @@ export default function AboutPage() {
               Meet Our Founder
             </span>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-              More Than Three Decades Under the Bonnet
+              A Body Work Craftsman With a Mechanic&apos;s Mind
             </h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-slate sm:text-base">
               <p>
-                <strong className="text-brand-charcoal">Musibau Adewale Azeez</strong> picked up his first set of spanners professionally in 1992. He worked independently and in partnership, and built his name the old-fashioned way: diagnosing faults properly, charging fairly and standing behind every job.
+                <strong className="text-brand-charcoal">Musibau Adewale Azeez</strong> is, first and foremost, a body work technician. He began his career as a panel beater in 1992, working independently and in partnership, and over the years built a vast knowledge of mechanical repairs to match. That rare combination means he understands a vehicle from the outer shell to the engine, and he built his name the old-fashioned way: doing the job properly, charging fairly and standing behind every repair.
               </p>
               <p>
-                By 1999 that reputation had earned him a major vendor role with C&amp;I Leasing, and in 2005 APM Terminals followed. A year later he formally registered{" "}
-                <strong className="text-brand-charcoal">{siteConfig.name}</strong>, turning a trusted personal practice into a company built to last. Today he leads a team of more than 40 people and still treats every vehicle that enters the workshop as if his own name is on it, because it is.
+                By 1999, that reputation had earned him a major vendor role with C&amp;I Leasing, and APM Terminals followed in 2005. A year later, he formally registered{" "}
+                <strong className="text-brand-charcoal">{siteConfig.name}</strong>, turning a trusted personal practice into a full-service auto workshop built to last. Today, he leads a team of more than 40 people and still treats every vehicle that enters the workshop as if his own name were on it, because it is.
               </p>
             </div>
 
             <figure className="mt-8 rounded-2xl border-l-4 border-brand-red bg-brand-surface p-6 sm:p-7">
               <Quote className="h-7 w-7 text-brand-red" aria-hidden="true" />
               <blockquote className="mt-3 text-base leading-relaxed font-medium text-brand-charcoal italic sm:text-lg">
-                &ldquo;When I started in 1992, all I had was my hands, my tools and one promise: fix it right and tell the owner the truth. The cars have changed, the tools have changed and our team has grown beyond what I imagined, but that promise is still the first thing every new apprentice learns in this workshop.&rdquo;
+                &ldquo;When I started out as a panel beater in 1992, all I had was my hands, my tools and one promise: fix it right and tell the owner the truth. The cars have changed, the tools have changed and our team has grown beyond what I imagined, but that promise is still the first thing every new apprentice learns in this workshop.&rdquo;
               </blockquote>
               <figcaption className="mt-4 text-sm font-semibold text-brand-slate">
                 Musibau Adewale Azeez, Chairman &amp; CEO
@@ -265,7 +265,7 @@ export default function AboutPage() {
             Growth You Can Measure
           </span>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-            Our Customers Keep Coming Back, and Bringing Others With Them
+            Our Customers Keep Coming Back and Bringing Others With Them
           </h2>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
