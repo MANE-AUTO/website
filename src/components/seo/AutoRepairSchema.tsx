@@ -28,7 +28,7 @@ export function AutoRepairSchema() {
           "Friday",
           "Saturday",
         ],
-        opens: "09:00",
+        opens: "08:00",
         closes: "18:00",
       },
     ],
