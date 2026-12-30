@@ -29,7 +29,7 @@ import { MobileAccordion } from "@/components/ui/MobileAccordion";
 export const metadata: Metadata = {
   title: "About Us | Our Story Since 1992",
   description:
-    "From a one-man repair practice in 1992 to a 40+ strong team servicing close to 1,000 vehicles a year. Meet Chairman Musibau Azeez Adewale and the story of Musibau Azeez Nigeria Enterprises, trusted by APM Terminals, C&I Leasing, Maersk, PZ Cussons and more.",
+    "From a one-man repair practice in 1992 to a 40+ strong team servicing close to 1,000 vehicles a year. Meet Chairman Musibau Adewale Azeez and the story of Musibau Azeez Nigeria Enterprises, trusted by APM Terminals, C&I Leasing, Maersk, PZ Cussons and more.",
 };
 
 const STATS = [
@@ -43,7 +43,7 @@ const TIMELINE = [
   {
     year: "1992",
     title: "One Mechanic, One Promise",
-    body: "Musibau Azeez Adewale begins working independently and in partnership, building a reputation one honest repair at a time. No big signboard, just good work that customers kept recommending.",
+    body: "Musibau Adewale Azeez begins working independently and in partnership, building a reputation one honest repair at a time. No big signboard, just good work that customers kept recommending.",
   },
   {
     year: "1999",
@@ -177,7 +177,7 @@ export default function AboutPage() {
                 <div className="absolute inset-x-0 top-[6.5%] bottom-0">
                   <Image
                     src="/images/ceo-portrait.png"
-                    alt="Musibau Azeez Adewale, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
+                    alt="Musibau Adewale Azeez, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
                     fill
                     preload
                     sizes="(max-width: 1024px) 384px, 40vw"
@@ -190,7 +190,7 @@ export default function AboutPage() {
                 />
               </div>
               <div className="absolute -bottom-5 left-4 right-4 rounded-xl border border-brand-border bg-white px-5 py-4 shadow-lg sm:left-6 sm:right-auto">
-                <p className="text-base font-bold text-brand-charcoal">Musibau Azeez Adewale</p>
+                <p className="text-base font-bold text-brand-charcoal">Musibau Adewale Azeez</p>
                 <p className="text-sm font-medium text-brand-red">Chairman &amp; CEO</p>
               </div>
             </div>
@@ -205,7 +205,7 @@ export default function AboutPage() {
             </h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-slate sm:text-base">
               <p>
-                <strong className="text-brand-charcoal">Musibau Azeez Adewale</strong> picked up his first set of spanners professionally in 1992. He worked independently and in partnership, and built his name the old-fashioned way: diagnosing faults properly, charging fairly and standing behind every job.
+                <strong className="text-brand-charcoal">Musibau Adewale Azeez</strong> picked up his first set of spanners professionally in 1992. He worked independently and in partnership, and built his name the old-fashioned way: diagnosing faults properly, charging fairly and standing behind every job.
               </p>
               <p>
                 By 1999 that reputation had earned him a major vendor role with C&amp;I Leasing, and in 2005 APM Terminals followed. A year later he formally registered{" "}
@@ -219,7 +219,7 @@ export default function AboutPage() {
                 &ldquo;When I started in 1992, all I had was my hands, my tools and one promise: fix it right and tell the owner the truth. The cars have changed, the tools have changed and our team has grown beyond what I imagined, but that promise is still the first thing every new apprentice learns in this workshop.&rdquo;
               </blockquote>
               <figcaption className="mt-4 text-sm font-semibold text-brand-slate">
-                Musibau Azeez Adewale, Chairman &amp; CEO
+                Musibau Adewale Azeez, Chairman &amp; CEO
               </figcaption>
             </figure>
           </div>
