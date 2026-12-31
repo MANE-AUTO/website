@@ -1,6 +1,8 @@
 export const siteConfig = {
   name: "Musibau Azeez Nigeria Enterprises",
   shortName: "MANE",
+  rcNumber: "RC – 9326776",
+  foundedYear: 1992,
   tagline: "Reliable Auto Diagnostics, Servicing & Fleet Maintenance in Lagos",
   description:
     "Full-service auto repair workshop in Yaba, Lagos providing computer fault scanning, routine servicing, AC repair, mechanical overhauls, and corporate fleet maintenance.",
