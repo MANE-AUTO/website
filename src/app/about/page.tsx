@@ -39,7 +39,7 @@ import { MobileAccordion } from "@/components/ui/MobileAccordion";
 export const metadata: Metadata = {
   title: "About Us | Our Story Since 1992",
   description:
-    "Built on craftsmanship, trusted for generations. Meet Chairman & CEO Musibau Adewale Azeez and discover how Musibau Azeez Nigeria Enterprises (CAC RC 9326776) grew from a panel beater's toolbox in 1992 into a 40+ strong auto workshop in Yaba, Lagos.",
+    "Built on craftsmanship, trusted for generations. Meet Founder, Chairman & CEO Musibau Adewale Azeez and discover how Musibau Azeez Nigeria Enterprises (CAC RC 9326776) grew from a panel beater's toolbox in 1992 into a 40+ strong auto workshop in Yaba, Lagos.",
 };
 
 const STATS = [
@@ -83,7 +83,7 @@ const TIMELINE = [
   {
     year: "Today",
     title: "A Growing Automotive Institution",
-    body: "With over 40 team members and experience serving more than 15 major companies, MANE continues to support motorists and corporate fleets across Lagos, growing from about 50 vehicles a year at the start to close to 1,000 repairs and services in 2026 alone.",
+    body: "With over 40 team members and experience serving more than 15 major companies, MANE continues to support motorists and corporate fleets across Lagos—growing from about 50 vehicles a year at the start to close to 1,000 repairs and services in 2026 alone.",
   },
 ];
 
@@ -165,15 +165,6 @@ const TEAM = [
   },
 ];
 
-const RELATIONSHIPS = [
-  "C&I Leasing",
-  "APM Terminals",
-  "Maersk Nigeria Ltd",
-  "PZ Cussons",
-  "Dubri Oil",
-  "UTL Trustees",
-];
-
 const WHY_CHOOSE_US = [
   "Over 30 years of automotive experience",
   `CAC-registered business, ${siteConfig.rcNumber}`,
@@ -190,8 +181,8 @@ export default function AboutPage() {
 
   return (
     <div className="bg-white">
-      {/* Hero */}
-      <section className="bg-brand-charcoal py-14 text-white sm:py-20">
+      {/* 1. Hero & Stats Strip */}
+      <section className="bg-brand-charcoal py-12 text-white sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-semibold tracking-wider text-brand-red-light uppercase">
             Our Story
@@ -199,25 +190,24 @@ export default function AboutPage() {
           <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.1]">
             Built on Craftsmanship. Trusted for Generations.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-300 sm:mt-5 sm:text-lg">
             Every great business begins with a purpose. Ours began in 1992 with a skilled craftsman, a set of tools, and a commitment to fixing vehicles with honesty and precision.
           </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base">
-            Today, <strong className="font-semibold text-white">{siteConfig.name} ({siteConfig.shortName})</strong> is a full-service automotive workshop in Yaba, Lagos, providing professional vehicle repairs, diagnostics, maintenance and fleet management services, trusted by individual motorists and leading companies across Nigeria.
+          <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base">
+            Today, <strong className="font-semibold text-white">{siteConfig.name} ({siteConfig.shortName})</strong> is a full-service automotive workshop in Yaba, Lagos, trusted by individual motorists and leading companies across Nigeria.
           </p>
-          <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-gray-200 sm:text-sm">
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-gray-200 sm:mt-7 sm:text-sm">
             <BadgeCheck className="h-4 w-4 shrink-0 text-brand-red-light" aria-hidden="true" />
             CAC Registered Business <span className="text-gray-500" aria-hidden="true">|</span> {siteConfig.rcNumber}
           </div>
         </div>
       </section>
 
-      {/* Stats strip */}
       <section className="border-b border-brand-border bg-brand-surface">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-brand-border lg:grid-cols-4">
           {STATS.map((stat) => (
-            <div key={stat.label} className="bg-brand-surface px-4 py-7 text-center sm:py-9">
-              <p className="text-3xl font-extrabold tracking-tight text-brand-red tabular-nums sm:text-4xl">
+            <div key={stat.label} className="bg-brand-surface px-4 py-6 text-center sm:py-8">
+              <p className="text-2xl font-extrabold tracking-tight text-brand-red tabular-nums sm:text-4xl">
                 {stat.value}
               </p>
               <p className="mt-1 text-xs font-medium text-brand-slate sm:text-sm">{stat.label}</p>
@@ -226,9 +216,109 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* About MANE */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      {/* 2. Founder Spotlight */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto max-w-sm lg:max-w-none">
+              <div className="relative aspect-[880/960] overflow-hidden rounded-2xl bg-[#E8E2DA]">
+                <Image
+                  src="/images/ceo-portrait.jpg"
+                  alt="Musibau Adewale Azeez, Founder, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
+                  fill
+                  preload
+                  sizes="(max-width: 1024px) 384px, 40vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="absolute -bottom-5 left-4 right-4 rounded-xl border border-brand-border bg-white px-5 py-4 shadow-lg sm:left-6 sm:right-auto">
+                <p className="text-base font-bold text-brand-charcoal">Musibau Adewale Azeez</p>
+                <p className="text-sm font-medium text-brand-red">Founder, Chairman &amp; CEO</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 lg:col-span-7 lg:mt-0">
+            <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
+              Meet Our Chairman &amp; CEO
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
+              From Panel Beater to Founder of a Lagos Institution
+            </h2>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-slate sm:text-base">
+              <p>
+                <strong className="text-brand-charcoal">Musibau Adewale Azeez</strong> is the Founder, Chairman and Chief Executive Officer of {siteConfig.name}. Starting out as a panel beater in 1992, he built deep, hands-on expertise across both vehicle bodywork and mechanical repairs.
+              </p>
+              <p>
+                What distinguished him from the start—and opened doors to major corporate fleet partnerships—was simple: quality workmanship, fair pricing and honest communication. Today, he continues to guide the company&apos;s growth, mentor the next generation of technicians and uphold the standards that shaped {siteConfig.shortName} from day one.
+              </p>
+            </div>
+
+            <figure className="mt-7 rounded-2xl border-l-4 border-brand-red bg-brand-surface p-5 sm:mt-8 sm:p-7">
+              <Quote className="h-6 w-6 text-brand-red sm:h-7 sm:w-7" aria-hidden="true" />
+              <blockquote className="mt-2.5 text-sm leading-relaxed font-medium text-brand-charcoal italic sm:mt-3 sm:text-lg">
+                &ldquo;When I started out as a panel beater in 1992, all I had was my hands, my tools and one promise: fix it right and tell the owner the truth. The cars have changed, the tools have changed and our team has grown beyond what I imagined, but that promise is still the first thing every new apprentice learns in this workshop.&rdquo;
+              </blockquote>
+              <figcaption className="mt-3.5 text-xs font-semibold text-brand-slate sm:mt-4 sm:text-sm">
+                Musibau Adewale Azeez, Founder, Chairman &amp; CEO
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Our Journey Timeline */}
+      <section className="border-y border-brand-border bg-brand-surface py-12 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
+              Our Journey
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
+              From a Single Toolbox to One of Lagos&apos; Most Trusted Auto Workshops
+            </h2>
+          </div>
+
+          {/* Mobile Accordion */}
+          <div className="mt-6 sm:hidden">
+            <MobileAccordion
+              hideAbove="sm"
+              defaultOpenId={TIMELINE[0].year}
+              items={TIMELINE.map((item) => ({
+                id: item.year,
+                title: `${item.year} — ${item.title}`,
+                content: (
+                  <p className="pt-1 text-sm leading-relaxed text-brand-slate">{item.body}</p>
+                ),
+              }))}
+            />
+          </div>
+
+          {/* Desktop Timeline */}
+          <ol className="relative mt-10 hidden space-y-8 border-l-2 border-brand-border pl-10 sm:ml-2 sm:block">
+            {TIMELINE.map((item, i) => (
+              <li key={item.year} className="relative">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-1.5 -left-[3.05rem] h-4 w-4 rounded-full border-4 border-brand-surface ${
+                    i === TIMELINE.length - 1 ? "bg-brand-red ring-4 ring-brand-red/20" : "bg-brand-charcoal"
+                  }`}
+                />
+                <p className="text-sm font-extrabold tracking-wide text-brand-red">{item.year}</p>
+                <h3 className="mt-1 text-lg font-bold text-brand-charcoal">{item.title}</h3>
+                <p className="mt-1.5 max-w-2xl text-base leading-relaxed text-brand-slate">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. The Workshop, Capabilities, Team & Vehicles */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+        {/* Top: Legacy + Yard Photo */}
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
               About {siteConfig.shortName}
@@ -236,17 +326,12 @@ export default function AboutPage() {
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
               A Legacy of Excellence in Automotive Care
             </h2>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-slate sm:text-base">
-              <p>
-                {siteConfig.name} was built around a simple belief: every vehicle deserves professional attention, and every customer deserves a service they can trust.
-              </p>
-              <p>
-                From humble beginnings, we have grown into a multidisciplinary automotive workshop with over 40 staff members, interns and apprentices. Our team combines practical expertise with modern diagnostic technology to serve private vehicle owners and corporate fleet operators alike.
-              </p>
-            </div>
+            <p className="mt-4 text-sm leading-relaxed text-brand-slate sm:text-base">
+              {siteConfig.name} was built around a simple belief: every vehicle deserves professional attention, and every customer deserves a service they can trust. From a team of 11 in 2006, we have grown into a multidisciplinary workshop of over 40 staff, interns and apprentices combining hands-on skill with modern diagnostics.
+            </p>
 
             <p className="mt-6 text-xs font-semibold tracking-wider text-brand-slate uppercase">
-              Our capabilities
+              Full-Service Capabilities
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {CAPABILITIES.map(({ icon: Icon, label }) => (
@@ -262,7 +347,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-brand-border bg-brand-surface">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-brand-border bg-brand-surface sm:aspect-[4/3]">
               <Image
                 src="/images/workshop/yard.jpg"
                 alt="Musibau Azeez Nigeria Enterprises workshop yard in Yaba, Lagos with sedans, SUVs and staff buses being serviced"
@@ -270,331 +355,267 @@ export default function AboutPage() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4">
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5 sm:p-4">
                 <p className="text-xs font-semibold text-white">{siteConfig.address.full}</p>
               </div>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Chairman & CEO */}
-      <section className="border-y border-brand-border bg-brand-surface py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Middle: Our 40+ People & Departments */}
+        <div className="mt-12 border-t border-brand-border pt-10 sm:mt-16 sm:pt-14">
+          <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-sm lg:sticky lg:top-28 lg:max-w-none">
-                <div className="relative aspect-[880/960] overflow-hidden rounded-2xl bg-[#E8E2DA]">
-                  <Image
-                    src="/images/ceo-portrait.jpg"
-                    alt="Musibau Adewale Azeez, Founder, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
-                    fill
-                    sizes="(max-width: 1024px) 384px, 40vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="absolute -bottom-5 left-4 right-4 rounded-xl border border-brand-border bg-white px-5 py-4 shadow-lg sm:left-6 sm:right-auto">
-                  <p className="text-base font-bold text-brand-charcoal">Musibau Adewale Azeez</p>
-                  <p className="text-sm font-medium text-brand-red">Founder, Chairman &amp; CEO</p>
+              <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
+                Our People
+              </span>
+              <h3 className="mt-2 text-xl font-extrabold tracking-tight text-brand-charcoal sm:text-2xl">
+                Specialists in Every Bay &amp; Behind the Desk
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-brand-slate">
+                Every vehicle gets a dedicated specialist, and every customer gets a real person who knows their vehicle&apos;s service history.
+              </p>
+              <div className="mt-5 rounded-xl border border-dashed border-brand-red/40 bg-brand-red/5 p-4 sm:p-5">
+                <p className="text-sm font-bold text-brand-charcoal">We&apos;re still growing.</p>
+                <p className="mt-1 text-xs leading-relaxed text-brand-slate sm:text-sm">
+                  Skilled technician, eager apprentice or office professional? We&apos;d love to hear from you.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold sm:text-sm">
+                  <a
+                    href={getWhatsAppUrl("Hello MANE, I'm interested in joining your team.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-brand-red hover:text-brand-red-hover"
+                  >
+                    Message us on WhatsApp <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <Link href="/contact" className="text-brand-charcoal underline-offset-4 hover:underline">
+                    Visit the workshop
+                  </Link>
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 lg:col-span-7 lg:mt-0">
-              <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
-                Meet Our Chairman &amp; CEO
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-                From Panel Beater to Founder of a Lagos Institution
-              </h2>
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-slate sm:text-base">
-                <p>
-                  <strong className="text-brand-charcoal">Musibau Adewale Azeez</strong> is the Founder, Chairman and Chief Executive Officer of {siteConfig.name}. His journey into the automotive industry began in 1992 as a panel beater. Through years of dedication, practical experience and a passion for his craft, he developed extensive expertise in vehicle bodywork and mechanical repairs.
-                </p>
-                <p>
-                  What distinguished him early in his career was his commitment to quality workmanship, fair pricing and honest communication. These principles earned him the confidence of customers and eventually opened doors to corporate partnerships: C&amp;I Leasing in 1999, followed by APM Terminals in 2005.
-                </p>
-                <p>
-                  In 2006, he formally registered {siteConfig.name} with the Corporate Affairs Commission (CAC), establishing the foundation for the business it is today. As Chairman and CEO, he continues to guide the company&apos;s growth, mentor the next generation of automotive technicians and uphold the standards that have shaped the business since its earliest days.
-                </p>
-              </div>
+            {/* Mobile Accordion for Team Departments */}
+            <div className="sm:hidden">
+              <MobileAccordion
+                hideAbove="sm"
+                defaultOpenId={TEAM[0].group}
+                items={TEAM.map((team) => ({
+                  id: team.group,
+                  title: team.group,
+                  subtitle: `${team.roles.length} specialist roles`,
+                  content: (
+                    <ul className="space-y-2.5 pt-2">
+                      {team.roles.map(({ icon: Icon, label }) => (
+                        <li key={label} className="flex items-center gap-3 text-sm text-brand-slate">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-surface">
+                            <Icon className="h-3.5 w-3.5 text-brand-red" aria-hidden="true" />
+                          </span>
+                          {label}
+                        </li>
+                      ))}
+                    </ul>
+                  ),
+                }))}
+              />
+            </div>
 
-              <figure className="mt-8 rounded-2xl border-l-4 border-brand-red bg-white p-6 sm:p-7">
-                <Quote className="h-7 w-7 text-brand-red" aria-hidden="true" />
-                <blockquote className="mt-3 text-base leading-relaxed font-medium text-brand-charcoal italic sm:text-lg">
-                  &ldquo;When I started out as a panel beater in 1992, all I had was my hands, my tools and one promise: fix it right and tell the owner the truth. The cars have changed, the tools have changed and our team has grown beyond what I imagined, but that promise is still the first thing every new apprentice learns in this workshop.&rdquo;
-                </blockquote>
-                <figcaption className="mt-4 text-sm font-semibold text-brand-slate">
-                  Musibau Adewale Azeez, Founder, Chairman &amp; CEO
-                </figcaption>
-              </figure>
+            {/* Desktop Grid for Team Departments */}
+            <div className="hidden gap-6 sm:grid sm:grid-cols-2 lg:col-span-7">
+              {TEAM.map((team) => (
+                <div key={team.group} className="rounded-2xl border border-brand-border bg-brand-surface p-6">
+                  <h4 className="text-base font-bold text-brand-charcoal">{team.group}</h4>
+                  <ul className="mt-4 space-y-3">
+                    {team.roles.map(({ icon: Icon, label }) => (
+                      <li key={label} className="flex items-center gap-3 text-sm text-brand-slate">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white">
+                          <Icon className="h-4 w-4 text-brand-red" aria-hidden="true" />
+                        </span>
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom: Compact Vehicles & Brands Strip */}
+        <div className="mt-10 rounded-2xl border border-brand-border bg-brand-surface p-5 sm:mt-14 sm:p-8">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold tracking-wider text-brand-red uppercase">
+                Vehicles &amp; Brands We Service
+              </p>
+              <h3 className="mt-1.5 text-lg font-extrabold text-brand-charcoal sm:text-xl">
+                From Family Sedans to 30-Seater Staff Buses
+              </h3>
+              <ul className="mt-4 grid grid-cols-2 gap-2">
+                {VEHICLE_TYPES.map(({ icon: Icon, label }) => (
+                  <li
+                    key={label}
+                    className="flex items-center gap-2 rounded-lg border border-brand-border bg-white px-3 py-2 text-xs font-medium text-brand-charcoal sm:text-sm"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                    <span className="truncate">{label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border-t border-brand-border pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+              <p className="text-xs font-semibold tracking-wider text-brand-slate uppercase">
+                Major Brands Supported
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {BRANDS.map((brand) => (
+                  <li
+                    key={brand}
+                    className="rounded-full border border-brand-border bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-charcoal sm:text-sm"
+                  >
+                    {brand}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Journey */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
-            Our Journey
-          </span>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-            From a Single Toolbox to One of Lagos&apos; Most Trusted Auto Workshops
-          </h2>
-        </div>
-
-        <ol className="relative mt-10 space-y-8 border-l-2 border-brand-border pl-7 sm:ml-2 sm:pl-10">
-          {TIMELINE.map((item, i) => (
-            <li key={item.year} className="relative">
-              <span
-                aria-hidden="true"
-                className={`absolute top-1.5 -left-[2.3rem] h-4 w-4 rounded-full border-4 border-white sm:-left-[3.05rem] ${
-                  i === TIMELINE.length - 1 ? "bg-brand-red ring-4 ring-brand-red/20" : "bg-brand-charcoal"
-                }`}
-              />
-              <p className="text-sm font-extrabold tracking-wide text-brand-red">{item.year}</p>
-              <h3 className="mt-1 text-lg font-bold text-brand-charcoal">{item.title}</h3>
-              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-brand-slate sm:text-base">
-                {item.body}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Mission & Vision */}
-      <section className="bg-brand-charcoal py-14 text-white sm:py-20">
+      {/* 5. Mission, Vision & Core Values */}
+      <section className="bg-brand-charcoal py-12 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/20 text-brand-red-light">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold tracking-wider text-brand-red-light uppercase">
+              What Drives Us
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Our Mission, Vision &amp; Core Values
+            </h2>
+          </div>
+
+          {/* Mission & Vision */}
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-7">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-red/20 text-brand-red-light">
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="mt-4 text-xl font-extrabold tracking-tight sm:text-2xl">Our Mission</h2>
-              <p className="mt-3 text-sm leading-relaxed text-gray-300 sm:text-base">
+              <h3 className="mt-3.5 text-lg font-extrabold tracking-tight sm:text-xl">Our Mission</h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-300 sm:text-base">
                 To deliver reliable, professional automotive services through skilled workmanship, accurate diagnostics, transparent pricing and exceptional customer care.
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/20 text-brand-red-light">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-7">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-red/20 text-brand-red-light">
                 <Eye className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="mt-4 text-xl font-extrabold tracking-tight sm:text-2xl">Our Vision</h2>
-              <p className="mt-3 text-sm leading-relaxed text-gray-300 sm:text-base">
+              <h3 className="mt-3.5 text-lg font-extrabold tracking-tight sm:text-xl">Our Vision</h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-300 sm:text-base">
                 To become one of Nigeria&apos;s most trusted automotive service providers, recognised for quality, integrity, technical excellence and dependable fleet maintenance.
               </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Core Values */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
-            What We Stand For
-          </span>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-            Our Core Values
-          </h2>
-        </div>
+          {/* Core Values: Mobile Accordion */}
+          <div className="mt-6 sm:hidden">
+            <MobileAccordion
+              variant="dark"
+              hideAbove="sm"
+              defaultOpenId={CORE_VALUES[0].title}
+              items={CORE_VALUES.map((val) => {
+                const Icon = val.icon;
+                return {
+                  id: val.title,
+                  title: val.title,
+                  icon: <Icon className="h-4 w-4 text-brand-red-light" />,
+                  content: (
+                    <p className="pt-1 text-sm leading-relaxed text-gray-300">{val.description}</p>
+                  ),
+                };
+              })}
+            />
+          </div>
 
-        {/* Mobile Accordion */}
-        <div className="mt-6 sm:hidden">
-          <MobileAccordion
-            hideAbove="sm"
-            defaultOpenId={CORE_VALUES[0].title}
-            items={CORE_VALUES.map((val) => {
+          {/* Core Values: Balanced 3 + 2 Desktop Grid */}
+          <div className="mt-6 hidden gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-6">
+            {CORE_VALUES.map((val, idx) => {
               const Icon = val.icon;
-              return {
-                id: val.title,
-                title: val.title,
-                icon: <Icon className="h-5 w-5 text-brand-red" />,
-                content: (
-                  <p className="pt-1 text-sm leading-relaxed text-brand-slate">{val.description}</p>
-                ),
-              };
-            })}
-          />
-        </div>
-
-        {/* Desktop Grid */}
-        <div className="mt-8 hidden gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-5">
-          {CORE_VALUES.map((val) => {
-            const Icon = val.icon;
-            return (
-              <div key={val.title} className="rounded-xl border border-brand-border bg-white p-6">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-base font-bold text-brand-charcoal">{val.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-slate">{val.description}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Vehicles & brands */}
-      <section className="border-y border-brand-border bg-brand-surface py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
-                What We Work On
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-                From the Family Sedan to the 30-Seater Staff Bus
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-brand-slate sm:text-base">
-                We proudly support a diverse range of vehicles across every major brand on Nigerian roads. Three decades of corporate and private work means there&apos;s very little we haven&apos;t had on our lifts.
-              </p>
-            </div>
-            <div className="space-y-8 lg:col-span-7">
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {VEHICLE_TYPES.map(({ icon: Icon, label }) => (
-                  <li
-                    key={label}
-                    className="flex items-center gap-3 rounded-xl border border-brand-border bg-white px-4 py-3.5 text-sm font-medium text-brand-charcoal"
-                  >
-                    <Icon className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
-                    {label}
-                  </li>
-                ))}
-              </ul>
-              <div>
-                <p className="text-xs font-semibold tracking-wider text-brand-slate uppercase">Brands we service</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {BRANDS.map((brand) => (
-                    <li
-                      key={brand}
-                      className="rounded-full border border-brand-border bg-white px-4 py-1.5 text-sm font-semibold text-brand-charcoal"
-                    >
-                      {brand}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
-              Our People
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-              From 11 People to a 40+ Strong Team
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-brand-slate sm:text-base">
-              Our skilled staff, interns and apprentices come from many fields and backgrounds. Every car gets a specialist, and every customer gets a real person who knows their vehicle&apos;s history.
-            </p>
-            <div className="mt-6 rounded-xl border border-dashed border-brand-red/40 bg-brand-red/5 p-5">
-              <p className="text-sm font-bold text-brand-charcoal">We&apos;re still growing.</p>
-              <p className="mt-1 text-sm text-brand-slate">
-                Skilled technician, eager apprentice or office professional? We&apos;d love to hear from you.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-                <a
-                  href={getWhatsAppUrl("Hello MANE, I'm interested in joining your team.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-brand-red hover:text-brand-red-hover"
+              const colSpanClass = idx < 3 ? "lg:col-span-2" : "lg:col-span-3";
+              return (
+                <div
+                  key={val.title}
+                  className={`rounded-xl border border-white/10 bg-white/[0.03] p-6 ${colSpanClass}`}
                 >
-                  Message us on WhatsApp <ArrowRight className="h-4 w-4" />
-                </a>
-                <Link href="/contact" className="text-brand-charcoal underline-offset-4 hover:underline">
-                  Visit the workshop
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-            {TEAM.map((team) => (
-              <div key={team.group} className="rounded-2xl border border-brand-border bg-brand-surface p-6">
-                <h3 className="text-base font-bold text-brand-charcoal">{team.group}</h3>
-                <ul className="mt-4 space-y-3">
-                  {team.roles.map(({ icon: Icon, label }) => (
-                    <li key={label} className="flex items-center gap-3 text-sm text-brand-slate">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white">
-                        <Icon className="h-4 w-4 text-brand-red" aria-hidden="true" />
-                      </span>
-                      {label}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                  <div className="flex items-center gap-3">
+                    <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-red/20 text-brand-red-light">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-base font-bold text-white">{val.title}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-300">{val.description}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Trusted by */}
-      <section className="border-y border-brand-border bg-brand-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-xl font-extrabold tracking-tight text-brand-charcoal sm:text-2xl">
-            Trusted by Individuals and Corporate Organisations
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-brand-slate sm:text-base">
-            Over the years, our commitment to dependable service has earned us relationships with organisations including:
-          </p>
-          <ul className="mt-7 flex flex-wrap justify-center gap-3">
-            {RELATIONSHIPS.map((client) => (
-              <li
-                key={client}
-                className="rounded-xl border border-brand-border bg-white px-5 py-3 text-sm font-bold text-brand-charcoal"
-              >
-                {client}
-              </li>
-            ))}
-          </ul>
-          <p className="mx-auto mt-7 max-w-2xl text-sm leading-relaxed text-brand-slate sm:text-base">
-            Whether we are servicing a family vehicle or maintaining a corporate fleet, we bring the same dedication to quality and accountability.
-          </p>
-          <Link
-            href="/fleet"
-            className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:text-brand-red-hover"
-          >
-            Explore our fleet maintenance programme <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
+      {/* 6. Trusted Organisations & Why Choose Us */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Trusted Organisations */}
           <div className="lg:col-span-5">
             <span className="text-xs font-semibold tracking-wider text-brand-red uppercase">
-              Why Choose Us?
+              Trusted Across Lagos
             </span>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-              Three Decades of Doing the Job Properly
+              Trusted by Individuals &amp; Corporate Organisations
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-brand-slate sm:text-base">
-              The same principles that built our founder&apos;s reputation in 1992 still guide every job that rolls into our Yaba workshop.
+              Whether we are servicing a family car or maintaining a corporate fleet, we bring the same dedication to quality and accountability.
             </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {siteConfig.corporateClients.map((client) => (
+                <li
+                  key={client}
+                  className="rounded-lg border border-brand-border bg-brand-surface px-3.5 py-2 text-xs font-bold text-brand-charcoal sm:text-sm"
+                >
+                  {client}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/fleet"
+              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:text-brand-red-hover"
+            >
+              Explore our fleet maintenance programme <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-            {WHY_CHOOSE_US.map((reason) => (
-              <li
-                key={reason}
-                className="flex items-start gap-3 rounded-xl border border-brand-border bg-white p-4 text-sm font-medium text-brand-charcoal"
-              >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
-                <span>{reason}</span>
-              </li>
-            ))}
-          </ul>
+
+          {/* Right: Why Choose Us Checklist */}
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold tracking-wider text-brand-slate uppercase">
+              Why Choose {siteConfig.shortName}?
+            </p>
+            <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
+              {WHY_CHOOSE_US.map((reason) => (
+                <li
+                  key={reason}
+                  className="flex items-start gap-2.5 rounded-xl border border-brand-border bg-white p-3.5 text-sm font-medium text-brand-charcoal sm:p-4"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                  <span>{reason}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Experience the MANE Standard */}
-      <section className="bg-brand-charcoal py-14 text-white sm:py-20">
+      {/* 7. Experience the MANE Standard */}
+      <section className="bg-brand-charcoal py-12 text-white sm:py-18">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             Experience the {siteConfig.shortName} Standard
@@ -603,7 +624,7 @@ export default function AboutPage() {
             Your vehicle deserves a team that understands its importance. Visit our workshop or contact us to discuss your automotive service needs.
           </p>
 
-          <ul className="mx-auto mt-8 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
+          <ul className="mx-auto mt-7 grid max-w-3xl gap-3 text-left sm:mt-8 sm:grid-cols-3">
             <li className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" aria-hidden="true" />
               <div>
@@ -641,7 +662,7 @@ export default function AboutPage() {
             </li>
           </ul>
 
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-3.5">
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-3.5">
             <Link
               href="/quote"
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-red px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-red-hover sm:w-auto"
