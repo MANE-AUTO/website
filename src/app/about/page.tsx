@@ -42,13 +42,13 @@ const STATS = [
 const TIMELINE = [
   {
     year: "1992",
-    title: "One Mechanic, One Promise",
-    body: "Musibau Adewale Azeez starts out taking panel beating and mechanical repair jobs on his own and through local partnerships. With no flashy signboard, he builds his reputation strictly on reliable repairs and word-of-mouth.",
+    title: "One Auto Panel Beater, One Promise",
+    body: "Musibau Adewale Azeez starts out taking panel beating jobs on his own and through local partnerships. With no flashy signboard, he builds his reputation strictly on reliable repairs and word-of-mouth.",
   },
   {
     year: "1999",
     title: "The First Big Corporate Trust",
-    body: "C&I Leasing appoints him as a major maintenance vendor. Keeping a leasing fleet on the road leaves no room for guesswork, and that discipline becomes the backbone of how we work today.",
+    body: "C&I Leasing appoints him as a major vehicle maintenance vendor. Keeping a leasing fleet on the road leaves no room for guesswork, and that discipline becomes the backbone of how we work today.",
   },
   {
     year: "2005",
@@ -58,12 +58,12 @@ const TIMELINE = [
   {
     year: "2006",
     title: "MANE Is Officially Born",
-    body: "The practice is formally registered as Musibau Azeez Nigeria Enterprises. It has a name, a structure, and a team of 11 people ready to grow.",
+    body: "The business is formally registered as Musibau Azeez Nigeria Enterprises under the Corporate Affairs Commission. It has a name, a structure, and a team of 11 people ready to grow.",
   },
   {
     year: "2006 – 2025",
     title: "Two Decades of Steady Growth",
-    body: "Over 15 major companies trust MANE with executive SUVs, sedans, staff movement buses, 18- and 30-seater fleets, sports cars and trucks, alongside a growing base of private car owners across Lagos.",
+    body: "Over 15 major companies have grown to trust MANE with executive SUVs, sedans, vans, staff movement buses, 18- and 30-seater fleets, sports cars and trucks, alongside a growing base of private car owners across Lagos.",
   },
   {
     year: "2026",
@@ -241,7 +241,7 @@ export default function AboutPage() {
               Our Story
             </span>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-              From a Single Toolbox to One of Lagos&apos; Most Trusted Workshops
+              From a Single Toolbox to One of Lagos&apos; Most Trusted Auto-Workshops
             </h2>
           </div>
 
