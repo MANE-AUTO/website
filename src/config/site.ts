@@ -39,7 +39,6 @@ export const siteConfig = {
     "C&I Leasing Nigeria",
     "Dubri Oil",
     "Maersk Nigeria Ltd",
-    "PZ Cussons",
     "UTL Trustees",
   ],
 } as const;
