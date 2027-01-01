@@ -48,6 +48,7 @@ export function AutoRepairSchema() {
           "@type": "Service",
           name: service.title,
           description: service.shortDescription,
+          url: `${siteConfig.url}/services/${service.slug}`,
         },
       })),
     },

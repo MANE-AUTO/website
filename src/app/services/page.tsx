@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, MessageCircle, Calculator } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Calculator } from "lucide-react";
 import { CORE_SERVICES } from "@/data/services";
 import { getWhatsAppUrl } from "@/config/site";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
@@ -64,6 +64,12 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                  >
+                    More about this service <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                   <div className="mt-4 flex flex-col gap-2.5 border-t border-brand-border pt-4">
                     <a
                       href={waUrl}
@@ -107,7 +113,9 @@ export default function ServicesPage() {
                       <ServiceIcon name={service.iconName} className="h-6 w-6" />
                     </div>
                     <h2 className="text-xl font-bold text-brand-charcoal">
-                      {service.title}
+                      <Link href={`/services/${service.slug}`} className="transition hover:text-brand-red">
+                        {service.title}
+                      </Link>
                     </h2>
                   </div>
 
@@ -126,6 +134,12 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                  >
+                    More about this service <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3 border-t border-brand-border pt-5">

@@ -1,5 +1,17 @@
+export type ServiceId =
+  | "diagnostics"
+  | "routine-servicing"
+  | "brakes"
+  | "suspension"
+  | "ac-servicing"
+  | "electrical"
+  | "engine-gearbox"
+  | "bodywork";
+
 export interface ServiceItem {
-  id: string;
+  id: ServiceId;
+  /** Page address: /services/<slug> */
+  slug: string;
   title: string;
   shortDescription: string;
   highlights: string[];
@@ -17,6 +29,7 @@ export interface ServiceItem {
 export const CORE_SERVICES: ServiceItem[] = [
   {
     id: "diagnostics",
+    slug: "car-diagnostics",
     title: "Computer Fault Scanning & Diagnostics",
     shortDescription:
       "Accurate OBD-II and manufacturer-grade fault finding to pinpoint issues before spending on parts.",
@@ -25,6 +38,7 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "routine-servicing",
+    slug: "routine-servicing",
     title: "Routine Servicing (Oil & Filters)",
     shortDescription:
       "Manufacturer-spec oil changes, filter replacements, and multi-point safety inspections.",
@@ -33,6 +47,7 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "brakes",
+    slug: "brake-repair",
     title: "Brake System Repairs",
     shortDescription:
       "Complete braking safety work from pad replacements to rotor resurfacing and hydraulic bleeding.",
@@ -41,6 +56,7 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "suspension",
+    slug: "suspension-steering",
     title: "Suspension & Steering",
     shortDescription:
       "Built for Lagos roads—restoring ride comfort, stability, and precise steering control.",
@@ -49,6 +65,7 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "ac-servicing",
+    slug: "ac-servicing",
     title: "Auto Air Conditioning Servicing",
     shortDescription:
       "Leak detection, compressor repairs, and genuine refrigerant regassing to keep your cabin ice-cold.",
@@ -57,6 +74,7 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "electrical",
+    slug: "auto-electrical",
     title: "Auto Electrical Troubleshooting",
     shortDescription:
       "Systematic wiring, battery, alternator, and starter motor diagnostics without guesswork.",
@@ -65,6 +83,7 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "engine-gearbox",
+    slug: "engine-gearbox",
     title: "Engine & Gearbox Overhauls",
     shortDescription:
       "Heavy mechanical repairs and full rebuilds using quality replacement parts and strict tolerances.",
@@ -73,6 +92,7 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "bodywork",
+    slug: "panel-beating-painting",
     title: "Panel Beating & Painting",
     shortDescription:
       "Dent repair, panel work and repainting to restore your vehicle after an accident or everyday wear.",
@@ -80,6 +100,10 @@ export const CORE_SERVICES: ServiceItem[] = [
     iconName: "Paintbrush",
   },
 ];
+
+export function getServiceBySlug(slug: string): ServiceItem | undefined {
+  return CORE_SERVICES.find((service) => service.slug === slug);
+}
 
 export type VehicleClass = "sedan" | "suv" | "luxury";
 

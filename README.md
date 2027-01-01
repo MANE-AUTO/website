@@ -19,6 +19,7 @@ Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_GA_ID` to turn on Googl
 | --- | --- |
 | Phone, email, address, opening hours, client names | `src/config/site.ts` |
 | Services and estimator prices | `src/data/services.ts` |
+| Text on each service page | `src/data/service-details.ts` |
 | Articles | `src/data/articles.ts` |
 | Car parts and warning signs | `src/data/parts.ts` |
 | Homepage photos | `src/data/hero-slides.ts` (files in `public/images/workshop/`) |

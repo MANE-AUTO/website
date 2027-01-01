@@ -111,7 +111,7 @@ export default function HomePage() {
                       {service.shortDescription}
                     </p>
                     <Link
-                      href={`/services#${service.id}`}
+                      href={`/services/${service.slug}`}
                       className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
                     >
                       Learn more <ArrowRight className="h-3.5 w-3.5" />
@@ -142,7 +142,7 @@ export default function HomePage() {
                 </div>
                 <div className="mt-5 border-t border-brand-border/60 pt-4">
                   <Link
-                    href={`/services#${service.id}`}
+                    href={`/services/${service.slug}`}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
                   >
                     Learn more <ArrowRight className="h-3.5 w-3.5" />
