@@ -21,6 +21,7 @@ Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_GA_ID` to turn on Googl
 | Services and estimator prices | `src/data/services.ts` |
 | Articles | `src/data/articles.ts` |
 | Car parts and warning signs | `src/data/parts.ts` |
+| Homepage photos | `src/data/hero-slides.ts` (files in `public/images/workshop/`) |
 | Homepage client logos | `src/components/home/ClientMarquee.tsx` |
 | Page titles and share previews | each `src/app/**/page.tsx`, via `src/lib/metadata.ts` |
 

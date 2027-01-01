@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Calculator,
   MessageCircle,
@@ -13,6 +12,7 @@ import {
 import { getWhatsAppUrl } from "@/config/site";
 import { CORE_SERVICES } from "@/data/services";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { PartsExplainer } from "@/components/home/PartsExplainer";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
@@ -60,27 +60,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Real Workshop Photo Frame */}
+          {/* Workshop Photos */}
           <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl sm:aspect-[4/3]">
-              <Image
-                src="/images/workshop/hero.jpg"
-                alt="Musibau Azeez Nigeria Enterprises auto repair bay in Yaba, Lagos"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                preload
-                fetchPriority="high"
-                className="object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5 sm:p-4">
-                <p className="text-xs font-semibold text-white">
-                  32 Imam Raimi Street, Yaba, Lagos
-                </p>
-                <p className="text-[11px] text-gray-300">
-                  Modern OBD-II Diagnostics • Genuine Parts • Fleet Bay
-                </p>
-              </div>
-            </div>
+            <HeroCarousel />
           </div>
         </div>
       </section>
