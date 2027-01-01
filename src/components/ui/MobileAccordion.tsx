@@ -41,7 +41,8 @@ export function MobileAccordion({
         setOpenId(hash);
         const el = document.getElementById(`${hash}-mobile`);
         if (el && window.getComputedStyle(el).display !== "none") {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          // "auto" follows the CSS scroll-behavior, which respects reduced motion
+          el.scrollIntoView({ behavior: "auto", block: "center" });
         }
       }
     };
@@ -64,8 +65,10 @@ export function MobileAccordion({
     >
       {items.map((item) => {
         const isOpen = openId === item.id;
-        const panelId = `accordion-panel-${item.id}`;
-        const triggerId = `accordion-trigger-${item.id}`;
+        // IDs can't contain spaces: aria-controls treats them as separators
+        const safeId = item.id.replace(/\s+/g, "-");
+        const panelId = `accordion-panel-${safeId}`;
+        const triggerId = `accordion-trigger-${safeId}`;
 
         return (
           <div key={item.id} id={syncHash ? `${item.id}-mobile` : undefined}>
@@ -73,7 +76,7 @@ export function MobileAccordion({
               id={triggerId}
               type="button"
               aria-expanded={isOpen}
-              aria-controls={panelId}
+              aria-controls={isOpen ? panelId : undefined}
               onClick={() => setOpenId(isOpen ? null : item.id)}
               className={`flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition ${
                 isDark

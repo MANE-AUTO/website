@@ -63,8 +63,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={jakarta.variable}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand-charcoal"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
         <FloatingWhatsApp />
         <AutoRepairSchema />

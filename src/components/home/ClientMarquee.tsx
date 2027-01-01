@@ -18,11 +18,23 @@ const CORPORATE_CLIENTS: ClientLogo[] = [
   { name: "UTL Trustees", src: "/images/clients/utl-trustees.png", width: 187, height: 51 },
 ];
 
-function LogoItem({ client }: { client: ClientLogo }) {
+function LogoItem({
+  client,
+  duplicate = false,
+}: {
+  client: ClientLogo;
+  /** Repeat used only to fill the scrolling track */
+  duplicate?: boolean;
+}) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="flex h-12 shrink-0 items-center justify-center px-1.5 sm:h-16 sm:px-2">
+    <div
+      aria-hidden={duplicate || undefined}
+      className={`flex h-12 shrink-0 items-center justify-center px-1.5 sm:h-16 sm:px-2 ${
+        duplicate ? "motion-reduce:hidden" : ""
+      }`}
+    >
       {!imgError ? (
         <Image
           src={client.src}
@@ -66,17 +78,21 @@ export function ClientMarquee() {
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-28" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-28" />
 
-        <div className="animate-marquee flex w-max items-center">
+        <div className="animate-marquee flex w-max items-center motion-reduce:w-full motion-reduce:justify-center">
           {/* Track Half 1 */}
-          <div className="flex shrink-0 items-center gap-10 pr-10 sm:gap-20 sm:pr-20">
+          <div className="flex shrink-0 items-center gap-10 pr-10 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pr-0 sm:gap-20 sm:pr-20">
             {logoGroup.map((client, idx) => (
-              <LogoItem key={`a-${client.name}-${idx}`} client={client} />
+              <LogoItem
+                key={`a-${client.name}-${idx}`}
+                client={client}
+                duplicate={idx >= CORPORATE_CLIENTS.length}
+              />
             ))}
           </div>
 
           {/* Track Half 2 (Exact Duplicate for Seamless Loop) */}
           <div
-            className="flex shrink-0 items-center gap-10 pr-10 sm:gap-20 sm:pr-20"
+            className="flex shrink-0 items-center gap-10 pr-10 motion-reduce:hidden sm:gap-20 sm:pr-20"
             aria-hidden="true"
           >
             {logoGroup.map((client, idx) => (

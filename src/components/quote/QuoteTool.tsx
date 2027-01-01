@@ -145,6 +145,7 @@ export function QuoteTool() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <button
           type="button"
+          aria-pressed={activeTab === "routine"}
           onClick={() => setActiveTab("routine")}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition ${
             activeTab === "routine"
@@ -173,6 +174,7 @@ export function QuoteTool() {
 
         <button
           type="button"
+          aria-pressed={activeTab === "triage"}
           onClick={() => setActiveTab("triage")}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition ${
             activeTab === "triage"
@@ -217,6 +219,7 @@ export function QuoteTool() {
                     <button
                       key={vc.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setVehicleClass(vc.id)}
                       className={`rounded-xl border p-3.5 text-left transition ${
                         active
@@ -250,6 +253,7 @@ export function QuoteTool() {
                     <button
                       key={service.id}
                       type="button"
+                      aria-pressed={checked}
                       onClick={() => toggleService(service.id)}
                       className={`flex w-full items-start justify-between gap-4 rounded-xl border p-4 text-left transition ${
                         checked
@@ -303,7 +307,7 @@ export function QuoteTool() {
                 value={routineVehicleInfo}
                 onChange={(e) => setRoutineVehicleInfo(e.target.value)}
                 placeholder="e.g., 2018 Toyota Camry or 2016 Lexus RX350"
-                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
+                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-base text-brand-charcoal sm:text-sm placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
               />
             </div>
 
@@ -415,7 +419,7 @@ export function QuoteTool() {
                   }
                 }}
                 placeholder="e.g., 2015 Toyota Sienna"
-                className={`mt-2 w-full rounded-lg border px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:outline-none focus:ring-1 ${
+                className={`mt-2 w-full rounded-lg border px-4 py-2.5 text-base text-brand-charcoal sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-1 ${
                   triageError
                     ? "border-brand-red bg-brand-red/5 focus:border-brand-red focus:ring-brand-red"
                     : "border-brand-border focus:border-brand-red focus:ring-brand-red"
@@ -444,7 +448,7 @@ export function QuoteTool() {
                 id="triage-category"
                 value={faultCategory}
                 onChange={(e) => setFaultCategory(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-charcoal focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
+                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-base text-brand-charcoal sm:text-sm focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
               >
                 {FAULT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -467,15 +471,15 @@ export function QuoteTool() {
                 value={symptoms}
                 onChange={(e) => setSymptoms(e.target.value)}
                 placeholder="e.g., Check engine light came on yesterday and the car hesitates when accelerating in traffic..."
-                className="mt-2 w-full rounded-lg border border-brand-border px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
+                className="mt-2 w-full rounded-lg border border-brand-border px-4 py-2.5 text-base text-brand-charcoal sm:text-sm placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
               />
             </div>
 
             <div>
-              <span className="block text-sm font-semibold text-brand-charcoal">
+              <span id="drivable-label" className="block text-sm font-semibold text-brand-charcoal">
                 Is the vehicle safely drivable?
               </span>
-              <div className="mt-2.5 flex flex-wrap gap-2.5">
+              <div role="group" aria-labelledby="drivable-label" className="mt-2.5 flex flex-wrap gap-2.5">
                 {[
                   { id: "yes", label: "Yes, drivable" },
                   { id: "tow", label: "No, needs towing" },
@@ -484,6 +488,7 @@ export function QuoteTool() {
                   <button
                     key={opt.id}
                     type="button"
+                    aria-pressed={drivable === opt.id}
                     onClick={() => setDrivable(opt.id as "yes" | "tow" | "unsure")}
                     className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
                       drivable === opt.id
