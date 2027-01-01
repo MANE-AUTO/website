@@ -13,12 +13,14 @@ import {
 } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Corporate & Fleet Maintenance in Lagos",
   description:
     "Scheduled preventive maintenance, priority bay access, transparent invoicing, and documented service history for corporate fleets in Lagos.",
-};
+  path: "/fleet",
+});
 
 const FLEET_BENEFITS = [
   {

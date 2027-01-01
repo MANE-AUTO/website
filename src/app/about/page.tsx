@@ -35,12 +35,14 @@ import {
 } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us | Our Story Since 1992",
   description:
     "Built on craftsmanship, trusted for generations. Meet Founder, Chairman & CEO Musibau Adewale Azeez and discover how Musibau Azeez Nigeria Enterprises (CAC RC 9326776) grew from a panel beater's toolbox in 1992 into a 40+ strong auto workshop in Yaba, Lagos.",
-};
+  path: "/about",
+});
 
 const STATS = [
   { value: "30+", label: "Years of automotive experience" },

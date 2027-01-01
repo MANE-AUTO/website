@@ -3,7 +3,10 @@ export interface Article {
   title: string;
   excerpt: string;
   category: "Driver Guides" | "Fleet Management" | "Workshop News";
+  /** Display date */
   publishedAt: string;
+  /** ISO 8601 date for search engines; year-month is valid */
+  datePublished: string;
   readTime: string;
   sections: {
     heading: string;
@@ -19,6 +22,7 @@ export const ARTICLES: Article[] = [
       "If your AC cools fine on Third Mainland Bridge but turns warm in standstill traffic, topping up gas alone won't solve it. Here are the 4 real culprits.",
     category: "Driver Guides",
     publishedAt: "December 2026",
+    datePublished: "2026-12",
     readTime: "4 min read",
     sections: [
       {
@@ -52,6 +56,7 @@ export const ARTICLES: Article[] = [
       "Unplanned roadside breakdowns cost more in lost staff hours than the repair itself. Here is how leading Lagos fleets keep downtime close to zero.",
     category: "Fleet Management",
     publishedAt: "December 2026",
+    datePublished: "2026-12",
     readTime: "5 min read",
     sections: [
       {
@@ -85,6 +90,7 @@ export const ARTICLES: Article[] = [
       "Replacing brake pads on time is routine and affordable. Waiting until metal grinds on metal turns a simple job into a full rotor replacement.",
     category: "Driver Guides",
     publishedAt: "December 2026",
+    datePublished: "2026-12",
     readTime: "3 min read",
     sections: [
       {

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: `How ${siteConfig.name} collects, uses, and protects your personal and vehicle information in accordance with the Nigeria Data Protection Act (NDPA).`,
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

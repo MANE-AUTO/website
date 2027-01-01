@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, MessageCircle, Calculator } from "lucide-react";
 import { ARTICLES, getArticleBySlug } from "@/data/articles";
 import { getWhatsAppUrl } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Article Not Found" };
 
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.excerpt,
-  };
+    path: `/articles/${article.slug}`,
+    publishedTime: article.datePublished,
+  });
 }
 
 export default async function ArticleDetailPage({ params }: PageProps) {

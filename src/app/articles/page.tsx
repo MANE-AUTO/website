@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock, BookOpen } from "lucide-react";
 import { ARTICLES } from "@/data/articles";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Auto Care Guides & Workshop News",
   description:
     "Practical car maintenance guides, Lagos driving tips, corporate fleet checklists, and news from Musibau Azeez Nigeria Enterprises in Yaba, Lagos.",
-};
+  path: "/articles",
+});
 
 export default function ArticlesPage() {
   return (

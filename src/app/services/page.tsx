@@ -5,12 +5,14 @@ import { CORE_SERVICES } from "@/data/services";
 import { getWhatsAppUrl } from "@/config/site";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Auto Repair Services in Yaba, Lagos",
   description:
     "Computer fault scanning, routine oil servicing, brake repairs, suspension, auto AC servicing, electrical troubleshooting, and engine/gearbox overhauls in Lagos.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

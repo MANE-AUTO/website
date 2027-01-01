@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -16,6 +17,9 @@ import { PartsExplainer } from "@/components/home/PartsExplainer";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const whatsappHeroUrl = getWhatsAppUrl(
