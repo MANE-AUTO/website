@@ -16,6 +16,7 @@ import {
   type VehicleClass,
 } from "@/data/services";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { trackLead } from "@/lib/analytics";
 
 const VEHICLE_CLASSES: {
   id: VehicleClass;
@@ -73,11 +74,13 @@ export function QuoteTool() {
 
   const handleTriageWhatsApp = () => {
     if (!validateTriage()) return;
+    trackLead("whatsapp");
     window.open(getWhatsAppUrl(triageMessage), "_blank", "noopener,noreferrer");
   };
 
   const handleTriageEmail = () => {
     if (!validateTriage()) return;
+    trackLead("email");
     window.location.href = triageEmailHref;
   };
 

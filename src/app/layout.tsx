@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { LeadTracker } from "@/components/analytics/LeadTracker";
 import { AutoRepairSchema } from "@/components/seo/AutoRepairSchema";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -74,7 +75,12 @@ export default function RootLayout({
         <Footer />
         <FloatingWhatsApp />
         <AutoRepairSchema />
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gaId && (
+          <>
+            <GoogleAnalytics gaId={gaId} />
+            <LeadTracker />
+          </>
+        )}
       </body>
     </html>
   );

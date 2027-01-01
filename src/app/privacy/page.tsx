@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
               5. Cookies &amp; Analytics
             </h2>
             <p className="mt-2.5">
-              We use <strong className="text-brand-charcoal">Google Analytics 4 (GA4)</strong> to understand aggregate website traffic—such as which service pages and articles are most helpful to Lagos drivers. GA4 uses analytics cookies to measure visits and page performance without identifying you personally. You can control or disable cookies at any time through your browser settings.
+              We use <strong className="text-brand-charcoal">Google Analytics 4 (GA4)</strong> to understand aggregate website traffic—such as which service pages and articles are most helpful to Lagos drivers, and how often visitors tap our WhatsApp, phone, and email links. GA4 uses analytics cookies to measure visits and page performance without identifying you personally. You can control or disable cookies at any time through your browser settings.
             </p>
           </div>
 
