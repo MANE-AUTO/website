@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-3 text-sm text-gray-300 sm:text-base">
-            Last updated: December 2026 • {siteConfig.name}
+            Last updated: January 2027 • {siteConfig.name}
           </p>
         </div>
       </section>
@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
               5. Cookies &amp; Analytics
             </h2>
             <p className="mt-2.5">
-              We use <strong className="text-brand-charcoal">Google Analytics 4 (GA4)</strong> to understand aggregate website traffic—such as which service pages and articles are most helpful to Lagos drivers, and how often visitors tap our WhatsApp, phone, and email links. GA4 uses analytics cookies to measure visits and page performance without identifying you personally. You can control or disable cookies at any time through your browser settings.
+              With your consent, we use <strong className="text-brand-charcoal">Google Analytics 4 (GA4)</strong> to understand aggregate website traffic—such as which service pages and articles are most helpful to Lagos drivers, and how often visitors tap our WhatsApp, phone, and email links. GA4 uses analytics cookies to measure visits and page performance without identifying you personally. Analytics does not load unless you choose &ldquo;Accept&rdquo; on our cookie notice, and the site works the same if you decline. We remember your choice in your browser. Where analytics is in use, you can change your mind at any time through &ldquo;Cookie Settings&rdquo; at the bottom of any page.
             </p>
           </div>
 

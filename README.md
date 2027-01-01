@@ -11,7 +11,7 @@ npm run build   # production build
 npm run lint
 ```
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_GA_ID` to turn on Google Analytics. Without it, no analytics load.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_GA_ID` to turn on Google Analytics. Without it, no analytics or cookie banner load. With it, analytics load only after a visitor accepts the banner.
 
 ## Where to change things
 

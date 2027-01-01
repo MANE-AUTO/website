@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { CookieSettingsButton } from "@/components/analytics/AnalyticsConsent";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
 /** Cached so the year stays current without making every page dynamic. */
@@ -191,6 +192,12 @@ export async function Footer() {
             <Link href="/terms" className="transition hover:text-white">
               Terms &amp; Conditions
             </Link>
+            {process.env.NEXT_PUBLIC_GA_ID && (
+              <>
+                <span aria-hidden="true">•</span>
+                <CookieSettingsButton />
+              </>
+            )}
           </div>
         </div>
       </div>
