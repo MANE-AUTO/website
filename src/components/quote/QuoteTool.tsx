@@ -35,6 +35,7 @@ const FAULT_CATEGORIES = [
   "Engine Overheating or Misfire",
   "Gearbox / Transmission Issue",
   "Electrical / Battery / Starter",
+  "Body Damage / Paintwork",
   "Other / Not Sure",
 ];
 

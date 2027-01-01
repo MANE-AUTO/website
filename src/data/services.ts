@@ -10,7 +10,8 @@ export interface ServiceItem {
     | "Wrench"
     | "Wind"
     | "Zap"
-    | "Cog";
+    | "Cog"
+    | "Paintbrush";
 }
 
 export const CORE_SERVICES: ServiceItem[] = [
@@ -69,6 +70,14 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Heavy mechanical repairs and full rebuilds using quality replacement parts and strict tolerances.",
     highlights: ["Timing belt/chain service", "Transmission rebuilds", "Cylinder head & engine overhaul"],
     iconName: "Cog",
+  },
+  {
+    id: "bodywork",
+    title: "Panel Beating & Painting",
+    shortDescription:
+      "Dent repair, panel work and repainting to restore your vehicle after an accident or everyday wear.",
+    highlights: ["Dent & accident damage repair", "Panel repair & replacement", "Spot & full-body painting"],
+    iconName: "Paintbrush",
   },
 ];
 

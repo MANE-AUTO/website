@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Auto Repair Services in Yaba, Lagos",
   description:
-    "Computer fault scanning, routine oil servicing, brake repairs, suspension, auto AC servicing, electrical troubleshooting, and engine/gearbox overhauls in Lagos.",
+    "Computer fault scanning, routine oil servicing, brake repairs, suspension, auto AC servicing, electrical troubleshooting, engine/gearbox overhauls, panel beating, and painting in Lagos.",
   path: "/services",
 });
 
@@ -24,7 +24,7 @@ export default function ServicesPage() {
             Workshop Services
           </h1>
           <p className="mt-3 max-w-2xl text-gray-300">
-            Complete mechanical, electrical, and diagnostic care for private sedans, SUVs, and commercial fleets in Yaba, Lagos.
+            Complete mechanical, electrical, diagnostic, and bodywork care for private sedans, SUVs, and commercial fleets in Yaba, Lagos.
           </p>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { Cpu, Droplets, Disc, Wrench, Wind, Zap, Cog } from "lucide-react";
+import { Cpu, Droplets, Disc, Wrench, Wind, Zap, Cog, Paintbrush } from "lucide-react";
 import type { ServiceItem } from "@/data/services";
 
 const ICON_MAP = {
@@ -9,6 +9,7 @@ const ICON_MAP = {
   Wind,
   Zap,
   Cog,
+  Paintbrush,
 };
 
 export function ServiceIcon({
