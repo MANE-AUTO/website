@@ -24,8 +24,8 @@ const VEHICLE_CLASSES: {
   examples: string;
 }[] = [
   { id: "sedan", label: "Sedan / Hatchback", examples: "Corolla, Camry, Accord, Civic" },
-  { id: "suv", label: "SUV / Pickup", examples: "RAV4, Highlander, Sienna, Hilux" },
-  { id: "luxury", label: "Luxury / European", examples: "Lexus, Mercedes, BMW, Range Rover" },
+  { id: "suv", label: "SUV / Pickup", examples: "RAV4, Highlander, Lexus RX, Sienna, Hilux" },
+  { id: "luxury", label: "Luxury / European", examples: "Mercedes, BMW, Range Rover, other Lexus" },
 ];
 
 const FAULT_CATEGORIES = [
