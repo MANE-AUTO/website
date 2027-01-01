@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, MessageCircle, Calculator } from "lucide-react";
 import { ARTICLES, getArticleBySlug } from "@/data/articles";
 import { getWhatsAppUrl } from "@/config/site";
+import { ArticleSchema } from "@/components/seo/ArticleSchema";
 import { pageMetadata } from "@/lib/metadata";
 
 interface PageProps {
@@ -41,6 +42,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   return (
     <article className="bg-white">
+      <ArticleSchema article={article} />
       {/* Article Header */}
       <header className="bg-brand-charcoal py-14 text-white">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
