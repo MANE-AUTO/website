@@ -35,8 +35,8 @@ export function AutoRepairSchema() {
           "Friday",
           "Saturday",
         ],
-        opens: "08:00",
-        closes: "18:00",
+        opens: siteConfig.hours[0].opens,
+        closes: siteConfig.hours[0].closes,
       },
     ],
     hasOfferCatalog: {

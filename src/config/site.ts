@@ -23,7 +23,14 @@ export const siteConfig = {
     googlePlaceId: "ChIJT6Xo6RqNOxARmJJG9twt6L4",
   },
   hours: [
-    { days: "Monday – Saturday", time: "8:00 AM – 6:00 PM" },
+    {
+      days: "Monday – Saturday",
+      shortDays: "Mon – Sat",
+      time: "8:00 AM – 6:00 PM",
+      // 24-hour values for search engines; keep in step with `time`
+      opens: "08:00",
+      closes: "18:00",
+    },
     { days: "Sunday", time: "Closed" },
   ],
   corporateClients: [
