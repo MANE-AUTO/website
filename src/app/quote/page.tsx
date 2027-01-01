@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { QuoteTool } from "@/components/quote/QuoteTool";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pre-Visit Auto Repair Estimate & Fault Triage | Yaba, Lagos",
   description:
     "Get an instant ballpark NGN estimate for routine car servicing, computer scans, AC regas, and brake pads, or submit a fault triage directly to our Yaba workshop.",
-};
+  path: "/quote",
+});
 
 export default function QuotePage() {
   return (

@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Calculator,
   MessageCircle,
@@ -12,10 +12,14 @@ import {
 import { getWhatsAppUrl } from "@/config/site";
 import { CORE_SERVICES } from "@/data/services";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { PartsExplainer } from "@/components/home/PartsExplainer";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const whatsappHeroUrl = getWhatsAppUrl(
@@ -56,27 +60,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Real Workshop Photo Frame */}
+          {/* Workshop Photos */}
           <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl sm:aspect-[4/3]">
-              <Image
-                src="/images/workshop/hero.jpg"
-                alt="Musibau Azeez Nigeria Enterprises auto repair bay in Yaba, Lagos"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                preload
-                fetchPriority="high"
-                className="object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3.5 sm:p-4">
-                <p className="text-xs font-semibold text-white">
-                  32 Imam Raimi Street, Yaba, Lagos
-                </p>
-                <p className="text-[11px] text-gray-300">
-                  Modern OBD-II Diagnostics • Genuine Parts • Fleet Bay
-                </p>
-              </div>
-            </div>
+            <HeroCarousel />
           </div>
         </div>
       </section>
@@ -125,7 +111,7 @@ export default function HomePage() {
                       {service.shortDescription}
                     </p>
                     <Link
-                      href={`/services#${service.id}`}
+                      href={`/services/${service.slug}`}
                       className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
                     >
                       Learn more <ArrowRight className="h-3.5 w-3.5" />
@@ -138,55 +124,32 @@ export default function HomePage() {
 
           {/* Desktop Grid */}
           <div className="mt-10 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_SERVICES.map((service, idx) => {
-              const isFeaturedLast = idx === CORE_SERVICES.length - 1;
-              return (
-                <div
-                  key={service.id}
-                  className={`flex flex-col justify-between rounded-xl border border-brand-border bg-white p-6 transition hover:border-brand-red/40 hover:shadow-md ${
-                    isFeaturedLast
-                      ? "sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-8"
-                      : ""
-                  }`}
-                >
-                  <div className={isFeaturedLast ? "lg:flex lg:items-center lg:gap-5" : ""}>
-                    <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
-                      <ServiceIcon name={service.iconName} className="h-5 w-5" />
-                    </div>
-                    <div className={isFeaturedLast ? "mt-4 lg:mt-0" : ""}>
-                      <h3
-                        className={`text-lg font-bold text-brand-charcoal ${
-                          isFeaturedLast ? "" : "mt-4"
-                        }`}
-                      >
-                        {service.title}
-                      </h3>
-                      <p
-                        className={`mt-2 text-sm leading-relaxed text-brand-slate ${
-                          isFeaturedLast ? "lg:mt-1 lg:max-w-2xl" : ""
-                        }`}
-                      >
-                        {service.shortDescription}
-                      </p>
-                    </div>
+            {CORE_SERVICES.map((service) => (
+              <div
+                key={service.id}
+                className="flex flex-col justify-between rounded-xl border border-brand-border bg-white p-6 transition last:lg:col-span-2 hover:border-brand-red/40 hover:shadow-md"
+              >
+                <div>
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                    <ServiceIcon name={service.iconName} className="h-5 w-5" />
                   </div>
-                  <div
-                    className={
-                      isFeaturedLast
-                        ? "mt-5 shrink-0 border-t border-brand-border/60 pt-4 lg:mt-0 lg:border-t-0 lg:pt-0"
-                        : "mt-5 border-t border-brand-border/60 pt-4"
-                    }
-                  >
-                    <Link
-                      href={`/services#${service.id}`}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
-                    >
-                      Learn more <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+                  <h3 className="mt-4 text-lg font-bold text-brand-charcoal">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-slate">
+                    {service.shortDescription}
+                  </p>
                 </div>
-              );
-            })}
+                <div className="mt-5 border-t border-brand-border/60 pt-4">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                  >
+                    Learn more <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

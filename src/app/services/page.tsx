@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, MessageCircle, Calculator } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Calculator } from "lucide-react";
 import { CORE_SERVICES } from "@/data/services";
 import { getWhatsAppUrl } from "@/config/site";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Auto Repair Services in Yaba, Lagos",
   description:
-    "Computer fault scanning, routine oil servicing, brake repairs, suspension, auto AC servicing, electrical troubleshooting, and engine/gearbox overhauls in Lagos.",
-};
+    "Computer fault scanning, routine oil servicing, brake repairs, suspension, auto AC servicing, electrical troubleshooting, engine/gearbox overhauls, panel beating, and painting in Lagos.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
@@ -22,7 +24,7 @@ export default function ServicesPage() {
             Workshop Services
           </h1>
           <p className="mt-3 max-w-2xl text-gray-300">
-            Complete mechanical, electrical, and diagnostic care for private sedans, SUVs, and commercial fleets in Yaba, Lagos.
+            Complete mechanical, electrical, diagnostic, and bodywork care for private sedans, SUVs, and commercial fleets in Yaba, Lagos.
           </p>
         </div>
       </section>
@@ -62,6 +64,12 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                  >
+                    More about this service <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                   <div className="mt-4 flex flex-col gap-2.5 border-t border-brand-border pt-4">
                     <a
                       href={waUrl}
@@ -105,7 +113,9 @@ export default function ServicesPage() {
                       <ServiceIcon name={service.iconName} className="h-6 w-6" />
                     </div>
                     <h2 className="text-xl font-bold text-brand-charcoal">
-                      {service.title}
+                      <Link href={`/services/${service.slug}`} className="transition hover:text-brand-red">
+                        {service.title}
+                      </Link>
                     </h2>
                   </div>
 
@@ -124,6 +134,12 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
+                  >
+                    More about this service <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3 border-t border-brand-border pt-5">

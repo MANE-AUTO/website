@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description: `Service terms, pre-visit estimate disclaimers, parts policies, and workshop conditions for ${siteConfig.name} in Yaba, Lagos.`,
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

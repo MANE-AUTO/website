@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact & Workshop Directions | Yaba, Lagos",
   description:
     "Visit Musibau Azeez Nigeria Enterprises at 32 Imam Raimi Street, Makoko, Yaba, Lagos. Call 0803 300 1735 or chat on WhatsApp.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const waUrl = getWhatsAppUrl(

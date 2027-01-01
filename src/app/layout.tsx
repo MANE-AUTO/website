@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
 import { AutoRepairSchema } from "@/components/seo/AutoRepairSchema";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -63,12 +63,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={jakarta.variable}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand-charcoal"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
         <FloatingWhatsApp />
         <AutoRepairSchema />
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gaId && <AnalyticsConsent gaId={gaId} />}
       </body>
     </html>
   );

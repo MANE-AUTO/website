@@ -36,7 +36,7 @@ export function Navbar() {
               <span>{siteConfig.address.street}, {siteConfig.address.area}, {siteConfig.address.city}</span>
             </a>
             <span className="text-gray-500">|</span>
-            <span>Mon – Sat: 8:00 AM – 6:00 PM</span>
+            <span>{siteConfig.hours[0].shortDays}: {siteConfig.hours[0].time}</span>
           </div>
           <a
             href={`tel:${siteConfig.contact.phoneInternational}`}
@@ -75,7 +75,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main Navigation">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main Navigation">
           {NAV_LINKS.map((link) => {
             const isActive =
             link.href === "/"
@@ -98,7 +98,7 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Link
             href="/quote"
             className="inline-flex items-center gap-2 rounded-lg bg-brand-red px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-red-hover"
@@ -112,7 +112,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-brand-charcoal hover:bg-brand-surface md:hidden"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-brand-charcoal hover:bg-brand-surface lg:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
@@ -122,7 +122,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-brand-border bg-white px-4 pb-5 pt-3 md:hidden">
+        <div className="border-t border-brand-border bg-white px-4 pb-5 pt-3 lg:hidden">
           <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const isActive =

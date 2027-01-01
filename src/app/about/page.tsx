@@ -35,12 +35,14 @@ import {
 } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us | Our Story Since 1992",
   description:
     "Built on craftsmanship, trusted for generations. Meet Founder, Chairman & CEO Musibau Adewale Azeez and discover how Musibau Azeez Nigeria Enterprises (CAC RC 9326776) grew from a panel beater's toolbox in 1992 into a 40+ strong auto workshop in Yaba, Lagos.",
-};
+  path: "/about",
+});
 
 const STATS = [
   { value: "30+", label: "Years of automotive experience" },
@@ -78,7 +80,7 @@ const TIMELINE = [
   {
     year: "2006",
     title: "Formal Business Registration",
-    body: `Musibau Azeez Nigeria Enterprises is registered with the Corporate Affairs Commission under ${siteConfig.rcNumber}, beginning a new chapter of structured business growth with a team of 11.`,
+    body: "Musibau Azeez Nigeria Enterprises is registered with the Corporate Affairs Commission, beginning a new chapter of structured business growth with a team of 11.",
   },
   {
     year: "Today",
@@ -223,7 +225,7 @@ export default function AboutPage() {
             <div className="relative mx-auto max-w-sm lg:max-w-none">
               <div className="relative aspect-[880/960] overflow-hidden rounded-2xl bg-[#E8E2DA]">
                 <Image
-                  src="/images/ceo-portrait.jpg"
+                  src="/images/chairman-portrait.jpg"
                   alt="Musibau Adewale Azeez, Founder, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
                   fill
                   preload
@@ -349,7 +351,7 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-brand-border bg-brand-surface sm:aspect-[4/3]">
               <Image
-                src="/images/workshop/yard.jpg"
+                src="/images/workshop/workshop-yard.jpg"
                 alt="Musibau Azeez Nigeria Enterprises workshop yard in Yaba, Lagos with sedans, SUVs and staff buses being serviced"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

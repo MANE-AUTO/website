@@ -126,6 +126,7 @@ export function PartsExplainer() {
               <button
                 key={part.id}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveId(part.id)}
                 className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                   isActive

@@ -16,6 +16,7 @@ import {
   type VehicleClass,
 } from "@/data/services";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { trackLead } from "@/lib/analytics";
 
 const VEHICLE_CLASSES: {
   id: VehicleClass;
@@ -23,8 +24,8 @@ const VEHICLE_CLASSES: {
   examples: string;
 }[] = [
   { id: "sedan", label: "Sedan / Hatchback", examples: "Corolla, Camry, Accord, Civic" },
-  { id: "suv", label: "SUV / Pickup", examples: "RAV4, Highlander, Sienna, Hilux" },
-  { id: "luxury", label: "Luxury / European", examples: "Lexus, Mercedes, BMW, Range Rover" },
+  { id: "suv", label: "SUV / Pickup", examples: "RAV4, Highlander, Lexus RX, Sienna, Hilux" },
+  { id: "luxury", label: "Luxury / European", examples: "Mercedes, BMW, Range Rover, other Lexus" },
 ];
 
 const FAULT_CATEGORIES = [
@@ -34,6 +35,7 @@ const FAULT_CATEGORIES = [
   "Engine Overheating or Misfire",
   "Gearbox / Transmission Issue",
   "Electrical / Battery / Starter",
+  "Body Damage / Paintwork",
   "Other / Not Sure",
 ];
 
@@ -73,11 +75,13 @@ export function QuoteTool() {
 
   const handleTriageWhatsApp = () => {
     if (!validateTriage()) return;
+    trackLead("whatsapp");
     window.open(getWhatsAppUrl(triageMessage), "_blank", "noopener,noreferrer");
   };
 
   const handleTriageEmail = () => {
     if (!validateTriage()) return;
+    trackLead("email");
     window.location.href = triageEmailHref;
   };
 
@@ -136,7 +140,7 @@ export function QuoteTool() {
   ].join("\n");
 
   const triageEmailHref = `mailto:${siteConfig.contact.fleetEmail}?subject=${encodeURIComponent(
-    `Fleet Fault Triage: ${triageVehicle.trim() || faultCategory}`
+    `${isFleet ? "Fleet " : ""}Fault Triage: ${triageVehicle.trim() || faultCategory}`
   )}&body=${encodeURIComponent(triageMessage)}`;
 
   return (
@@ -145,6 +149,7 @@ export function QuoteTool() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <button
           type="button"
+          aria-pressed={activeTab === "routine"}
           onClick={() => setActiveTab("routine")}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition ${
             activeTab === "routine"
@@ -163,7 +168,7 @@ export function QuoteTool() {
           </div>
           <div>
             <span className="block text-sm font-bold text-brand-charcoal">
-              Tier 1: Routine Service Estimator
+              Get a Price for Routine Work
             </span>
             <span className="mt-0.5 block text-xs text-brand-slate">
               Instant ballpark NGN ranges for oil changes, scans, AC regas & brake pads.
@@ -173,6 +178,7 @@ export function QuoteTool() {
 
         <button
           type="button"
+          aria-pressed={activeTab === "triage"}
           onClick={() => setActiveTab("triage")}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition ${
             activeTab === "triage"
@@ -191,7 +197,7 @@ export function QuoteTool() {
           </div>
           <div>
             <span className="block text-sm font-bold text-brand-charcoal">
-              Tier 2: Complex Fault Triage
+              Describe a Problem
             </span>
             <span className="mt-0.5 block text-xs text-brand-slate">
               Describe warning lights, noises, or mechanical issues for technician review.
@@ -217,6 +223,7 @@ export function QuoteTool() {
                     <button
                       key={vc.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setVehicleClass(vc.id)}
                       className={`rounded-xl border p-3.5 text-left transition ${
                         active
@@ -250,6 +257,7 @@ export function QuoteTool() {
                     <button
                       key={service.id}
                       type="button"
+                      aria-pressed={checked}
                       onClick={() => toggleService(service.id)}
                       className={`flex w-full items-start justify-between gap-4 rounded-xl border p-4 text-left transition ${
                         checked
@@ -303,13 +311,29 @@ export function QuoteTool() {
                 value={routineVehicleInfo}
                 onChange={(e) => setRoutineVehicleInfo(e.target.value)}
                 placeholder="e.g., 2018 Toyota Camry or 2016 Lexus RX350"
-                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
+                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-base text-brand-charcoal sm:text-sm placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
               />
             </div>
+
+            {/* Running total on small screens; right margin clears the WhatsApp button */}
+            {selectedServices.length > 0 && (
+              <a
+                href="#estimate-summary"
+                className="sticky bottom-5 z-30 mr-16 flex items-center justify-between gap-3 rounded-xl bg-brand-charcoal px-4 py-2.5 text-white shadow-lg sm:mr-40 lg:hidden"
+              >
+                <span>
+                  <span className="block text-[11px] text-gray-300">Estimated total</span>
+                  <span className="block text-sm font-bold">
+                    {formatNGN(totalMin)} – {formatNGN(totalMax)}
+                  </span>
+                </span>
+                <span className="text-xs font-semibold underline">Review</span>
+              </a>
+            )}
           </div>
 
           {/* Right: Live Estimate Summary */}
-          <div className="lg:col-span-5">
+          <div id="estimate-summary" className="scroll-mt-24 lg:col-span-5">
             <div className="sticky top-28 rounded-2xl border border-brand-border bg-brand-charcoal p-6 text-white shadow-sm">
               <span className="text-xs font-semibold tracking-wider text-brand-red-light uppercase">
                 Pre-Visit Ballpark Estimate
@@ -399,7 +423,7 @@ export function QuoteTool() {
                   }
                 }}
                 placeholder="e.g., 2015 Toyota Sienna"
-                className={`mt-2 w-full rounded-lg border px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:outline-none focus:ring-1 ${
+                className={`mt-2 w-full rounded-lg border px-4 py-2.5 text-base text-brand-charcoal sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-1 ${
                   triageError
                     ? "border-brand-red bg-brand-red/5 focus:border-brand-red focus:ring-brand-red"
                     : "border-brand-border focus:border-brand-red focus:ring-brand-red"
@@ -428,7 +452,7 @@ export function QuoteTool() {
                 id="triage-category"
                 value={faultCategory}
                 onChange={(e) => setFaultCategory(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-charcoal focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
+                className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-base text-brand-charcoal sm:text-sm focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
               >
                 {FAULT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -451,15 +475,15 @@ export function QuoteTool() {
                 value={symptoms}
                 onChange={(e) => setSymptoms(e.target.value)}
                 placeholder="e.g., Check engine light came on yesterday and the car hesitates when accelerating in traffic..."
-                className="mt-2 w-full rounded-lg border border-brand-border px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
+                className="mt-2 w-full rounded-lg border border-brand-border px-4 py-2.5 text-base text-brand-charcoal sm:text-sm placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
               />
             </div>
 
             <div>
-              <span className="block text-sm font-semibold text-brand-charcoal">
+              <span id="drivable-label" className="block text-sm font-semibold text-brand-charcoal">
                 Is the vehicle safely drivable?
               </span>
-              <div className="mt-2.5 flex flex-wrap gap-2.5">
+              <div role="group" aria-labelledby="drivable-label" className="mt-2.5 flex flex-wrap gap-2.5">
                 {[
                   { id: "yes", label: "Yes, drivable" },
                   { id: "tow", label: "No, needs towing" },
@@ -468,6 +492,7 @@ export function QuoteTool() {
                   <button
                     key={opt.id}
                     type="button"
+                    aria-pressed={drivable === opt.id}
                     onClick={() => setDrivable(opt.id as "yes" | "tow" | "unsure")}
                     className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
                       drivable === opt.id
@@ -510,7 +535,7 @@ export function QuoteTool() {
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-brand-border bg-white px-6 py-3 text-sm font-semibold text-brand-charcoal transition hover:bg-brand-surface sm:w-auto"
             >
               <Mail className="h-4 w-4 text-brand-red" />
-              Email to Fleet Desk
+              {isFleet ? "Email the Fleet Desk" : "Email the Workshop"}
             </button>
           </div>
         </div>

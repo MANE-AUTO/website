@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { ARTICLES } from "@/data/articles";
+import { CORE_SERVICES } from "@/data/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -39,5 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...articleRoutes];
+  const serviceRoutes = CORE_SERVICES.map((service) => ({
+    url: `${siteConfig.url}/services/${service.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...articleRoutes];
 }

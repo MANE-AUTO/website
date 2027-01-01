@@ -1,10 +1,108 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { CookieSettingsButton } from "@/components/analytics/AnalyticsConsent";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
-export function Footer() {
-  const currentYear = 2026;
+/** Cached so the year stays current without making every page dynamic. */
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export async function Footer() {
+  const currentYear = await getCurrentYear();
+
+  // Shared by the mobile accordion and the desktop columns
+  const quickLinks = (
+    <>
+      <li>
+        <Link href="/services" className="transition hover:text-white">
+          Workshop Services
+        </Link>
+      </li>
+      <li>
+        <Link href="/quote" className="transition hover:text-white">
+          Pre-Visit Quote & Triage
+        </Link>
+      </li>
+      <li>
+        <Link href="/fleet" className="transition hover:text-white">
+          Corporate & Fleet Services
+        </Link>
+      </li>
+      <li>
+        <Link href="/articles" className="transition hover:text-white">
+          Articles & Guides
+        </Link>
+      </li>
+      <li>
+        <Link href="/about" className="transition hover:text-white">
+          About Our Workshop
+        </Link>
+      </li>
+      <li>
+        <Link href="/contact" className="transition hover:text-white">
+          Contact & Directions
+        </Link>
+      </li>
+    </>
+  );
+
+  const hoursItems = (
+    <>
+      {siteConfig.hours.map((item) => (
+        <li key={item.days} className="flex items-start gap-2.5">
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
+          <div>
+            <span className="block font-medium text-white">{item.days}</span>
+            <span className="text-gray-400">{item.time}</span>
+          </div>
+        </li>
+      ))}
+    </>
+  );
+
+  const contactItems = (
+    <>
+      <li className="flex items-start gap-2.5">
+        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
+        <div>
+          <p>{siteConfig.address.full}</p>
+          <a
+            href={siteConfig.address.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red-light hover:underline"
+          >
+            Open in Google Maps
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      </li>
+      <li className="flex items-center gap-2.5">
+        <Phone className="h-4 w-4 shrink-0 text-brand-red-light" />
+        <a
+          href={`tel:${siteConfig.contact.phoneInternational}`}
+          className="transition hover:text-white"
+        >
+          {siteConfig.contact.phoneDisplay}
+        </a>
+      </li>
+      <li className="flex items-center gap-2.5">
+        <Mail className="h-4 w-4 shrink-0 text-brand-red-light" />
+        <a
+          href={`mailto:${siteConfig.contact.fleetEmail}`}
+          className="min-w-0 break-words transition hover:text-white"
+        >
+          {siteConfig.contact.fleetEmail.split("@")[0]}@<wbr />
+          {siteConfig.contact.fleetEmail.split("@")[1]}
+        </a>
+      </li>
+    </>
+  );
 
   return (
     <footer className="bg-brand-charcoal text-gray-300">
@@ -36,97 +134,21 @@ export function Footer() {
                 id: "footer-links",
                 title: "Quick Links",
                 content: (
-                  <ul className="space-y-2.5 pt-1 text-sm">
-                    <li>
-                      <Link href="/services" className="transition hover:text-white">
-                        Workshop Services
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/quote" className="transition hover:text-white">
-                        Pre-Visit Quote & Triage
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/fleet" className="transition hover:text-white">
-                        Corporate & Fleet Services
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/articles" className="transition hover:text-white">
-                        Articles & Guides
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/about" className="transition hover:text-white">
-                        About Our Workshop
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/contact" className="transition hover:text-white">
-                        Contact & Directions
-                      </Link>
-                    </li>
-                  </ul>
+                  <ul className="space-y-2.5 pt-1 text-sm">{quickLinks}</ul>
                 ),
               },
               {
                 id: "footer-hours",
                 title: "Workshop Hours",
                 content: (
-                  <ul className="space-y-2.5 pt-1 text-sm">
-                    {siteConfig.hours.map((item) => (
-                      <li key={item.days} className="flex items-start gap-2.5">
-                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
-                        <div>
-                          <span className="block font-medium text-white">{item.days}</span>
-                          <span className="text-gray-400">{item.time}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
+                  <ul className="space-y-2.5 pt-1 text-sm">{hoursItems}</ul>
                 ),
               },
               {
                 id: "footer-contact",
                 title: "Visit or Reach Us",
                 content: (
-                  <ul className="space-y-3 pt-1 text-sm">
-                    <li className="flex items-start gap-2.5">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
-                      <div>
-                        <p>{siteConfig.address.full}</p>
-                        <a
-                          href={siteConfig.address.googleMapsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red-light hover:underline"
-                        >
-                          Open in Google Maps
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <Phone className="h-4 w-4 shrink-0 text-brand-red-light" />
-                      <a
-                        href={`tel:${siteConfig.contact.phoneInternational}`}
-                        className="transition hover:text-white"
-                      >
-                        {siteConfig.contact.phoneDisplay}
-                      </a>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <Mail className="h-4 w-4 shrink-0 text-brand-red-light" />
-                      <a
-                        href={`mailto:${siteConfig.contact.fleetEmail}`}
-                        className="min-w-0 break-words transition hover:text-white"
-                      >
-                        {siteConfig.contact.fleetEmail.split("@")[0]}@<wbr />
-                        {siteConfig.contact.fleetEmail.split("@")[1]}
-                      </a>
-                    </li>
-                  </ul>
+                  <ul className="space-y-3 pt-1 text-sm">{contactItems}</ul>
                 ),
               },
             ]}
@@ -137,38 +159,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold tracking-wider text-white uppercase">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/services" className="transition hover:text-white">
-                  Workshop Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/quote" className="transition hover:text-white">
-                  Pre-Visit Quote & Triage
-                </Link>
-              </li>
-              <li>
-                <Link href="/fleet" className="transition hover:text-white">
-                  Corporate & Fleet Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/articles" className="transition hover:text-white">
-                  Articles & Guides
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="transition hover:text-white">
-                  About Our Workshop
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="transition hover:text-white">
-                  Contact & Directions
-                </Link>
-              </li>
-            </ul>
+            <ul className="mt-4 space-y-2.5 text-sm">{quickLinks}</ul>
           </div>
 
           {/* Opening Hours (Desktop) */}
@@ -176,17 +167,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold tracking-wider text-white uppercase">
               Workshop Hours
             </h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              {siteConfig.hours.map((item) => (
-                <li key={item.days} className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
-                  <div>
-                    <span className="block font-medium text-white">{item.days}</span>
-                    <span className="text-gray-400">{item.time}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <ul className="mt-4 space-y-3 text-sm">{hoursItems}</ul>
           </div>
 
           {/* Contact & Location (Strict NAP, Desktop) */}
@@ -194,42 +175,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold tracking-wider text-white uppercase">
               Visit or Reach Us
             </h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red-light" />
-                <div>
-                  <p>{siteConfig.address.full}</p>
-                  <a
-                    href={siteConfig.address.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-red-light hover:underline"
-                  >
-                    Open in Google Maps
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-brand-red-light" />
-                <a
-                  href={`tel:${siteConfig.contact.phoneInternational}`}
-                  className="transition hover:text-white"
-                >
-                  {siteConfig.contact.phoneDisplay}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-brand-red-light" />
-                <a
-                  href={`mailto:${siteConfig.contact.fleetEmail}`}
-                  className="min-w-0 break-words transition hover:text-white"
-                >
-                  {siteConfig.contact.fleetEmail.split("@")[0]}@<wbr />
-                  {siteConfig.contact.fleetEmail.split("@")[1]}
-                </a>
-              </li>
-            </ul>
+            <ul className="mt-4 space-y-3 text-sm">{contactItems}</ul>
           </div>
         </div>
 
@@ -246,6 +192,12 @@ export function Footer() {
             <Link href="/terms" className="transition hover:text-white">
               Terms &amp; Conditions
             </Link>
+            {process.env.NEXT_PUBLIC_GA_ID && (
+              <>
+                <span aria-hidden="true">•</span>
+                <CookieSettingsButton />
+              </>
+            )}
           </div>
         </div>
       </div>
