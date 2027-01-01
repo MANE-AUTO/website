@@ -225,7 +225,7 @@ export default function AboutPage() {
             <div className="relative mx-auto max-w-sm lg:max-w-none">
               <div className="relative aspect-[880/960] overflow-hidden rounded-2xl bg-[#E8E2DA]">
                 <Image
-                  src="/images/ceo-portrait.jpg"
+                  src="/images/chairman-portrait.jpg"
                   alt="Musibau Adewale Azeez, Founder, Chairman and CEO of Musibau Azeez Nigeria Enterprises"
                   fill
                   preload
