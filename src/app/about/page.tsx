@@ -80,7 +80,7 @@ const TIMELINE = [
   {
     year: "2006",
     title: "Formal Business Registration",
-    body: `Musibau Azeez Nigeria Enterprises is registered with the Corporate Affairs Commission under ${siteConfig.rcNumber}, beginning a new chapter of structured business growth with a team of 11.`,
+    body: `Musibau Azeez Nigeria Enterprises is first registered with the Corporate Affairs Commission, beginning a new chapter of structured business growth with a team of 11. In 2026, the business is re-registered on the Commission’s new system under ${siteConfig.rcNumber}.`,
   },
   {
     year: "Today",
