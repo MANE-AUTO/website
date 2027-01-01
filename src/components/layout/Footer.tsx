@@ -1,10 +1,18 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { MobileAccordion } from "@/components/ui/MobileAccordion";
 
-export function Footer() {
-  const currentYear = 2026;
+/** Cached so the year stays current without making every page dynamic. */
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export async function Footer() {
+  const currentYear = await getCurrentYear();
 
   return (
     <footer className="bg-brand-charcoal text-gray-300">
