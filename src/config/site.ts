@@ -6,12 +6,13 @@ export const siteConfig = {
   tagline: "Reliable Auto Diagnostics, Servicing & Fleet Maintenance in Lagos",
   description:
     "Full-service auto repair workshop in Yaba, Lagos providing computer fault scanning, routine servicing, AC repair, mechanical overhauls, and corporate fleet maintenance.",
-  url: "https://musibauazeez.com.ng", // TODO: Replace with your registered domain
+  // The www host is the live one; the bare domain redirects to it
+  url: "https://www.musibauazeez.com.ng",
   contact: {
     phoneDisplay: "0803 300 1735",
     phoneInternational: "+2348033001735",
     whatsappNumber: "2348033001735", // Digits only for wa.me links
-    fleetEmail: "workshopadmin@musibauazeez.com.ng", // TODO: Replace with your custom domain email
+    fleetEmail: "workshopadmin@musibauazeez.com.ng",
   },
   address: {
     street: "32 Imam Raimi Street, Makoko",
