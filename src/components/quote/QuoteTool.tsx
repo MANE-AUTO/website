@@ -136,7 +136,7 @@ export function QuoteTool() {
   ].join("\n");
 
   const triageEmailHref = `mailto:${siteConfig.contact.fleetEmail}?subject=${encodeURIComponent(
-    `Fleet Fault Triage: ${triageVehicle.trim() || faultCategory}`
+    `${isFleet ? "Fleet " : ""}Fault Triage: ${triageVehicle.trim() || faultCategory}`
   )}&body=${encodeURIComponent(triageMessage)}`;
 
   return (
@@ -163,7 +163,7 @@ export function QuoteTool() {
           </div>
           <div>
             <span className="block text-sm font-bold text-brand-charcoal">
-              Tier 1: Routine Service Estimator
+              Get a Price for Routine Work
             </span>
             <span className="mt-0.5 block text-xs text-brand-slate">
               Instant ballpark NGN ranges for oil changes, scans, AC regas & brake pads.
@@ -191,7 +191,7 @@ export function QuoteTool() {
           </div>
           <div>
             <span className="block text-sm font-bold text-brand-charcoal">
-              Tier 2: Complex Fault Triage
+              Describe a Problem
             </span>
             <span className="mt-0.5 block text-xs text-brand-slate">
               Describe warning lights, noises, or mechanical issues for technician review.
@@ -306,10 +306,26 @@ export function QuoteTool() {
                 className="mt-2 w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-gray-400 focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red"
               />
             </div>
+
+            {/* Running total on small screens; right margin clears the WhatsApp button */}
+            {selectedServices.length > 0 && (
+              <a
+                href="#estimate-summary"
+                className="sticky bottom-5 z-30 mr-16 flex items-center justify-between gap-3 rounded-xl bg-brand-charcoal px-4 py-2.5 text-white shadow-lg sm:mr-40 lg:hidden"
+              >
+                <span>
+                  <span className="block text-[11px] text-gray-300">Estimated total</span>
+                  <span className="block text-sm font-bold">
+                    {formatNGN(totalMin)} – {formatNGN(totalMax)}
+                  </span>
+                </span>
+                <span className="text-xs font-semibold underline">Review</span>
+              </a>
+            )}
           </div>
 
           {/* Right: Live Estimate Summary */}
-          <div className="lg:col-span-5">
+          <div id="estimate-summary" className="scroll-mt-24 lg:col-span-5">
             <div className="sticky top-28 rounded-2xl border border-brand-border bg-brand-charcoal p-6 text-white shadow-sm">
               <span className="text-xs font-semibold tracking-wider text-brand-red-light uppercase">
                 Pre-Visit Ballpark Estimate
@@ -510,7 +526,7 @@ export function QuoteTool() {
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-brand-border bg-white px-6 py-3 text-sm font-semibold text-brand-charcoal transition hover:bg-brand-surface sm:w-auto"
             >
               <Mail className="h-4 w-4 text-brand-red" />
-              Email to Fleet Desk
+              {isFleet ? "Email the Fleet Desk" : "Email the Workshop"}
             </button>
           </div>
         </div>
