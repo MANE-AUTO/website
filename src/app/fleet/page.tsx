@@ -94,7 +94,7 @@ export default function FleetPage() {
           <div className="lg:col-span-5">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl sm:aspect-[4/3]">
               <Image
-                src="/images/workshop/fleet-bus.jpg"
+                src="/images/workshop/staff-bus.jpg"
                 alt="Corporate Toyota Coaster staff bus serviced at Musibau Azeez Nigeria Enterprises in Yaba, Lagos"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"

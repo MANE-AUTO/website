@@ -9,7 +9,7 @@ export function AutoRepairSchema() {
     name: siteConfig.name,
     alternateName: siteConfig.shortName,
     description: siteConfig.description,
-    image: `${siteConfig.url}/images/workshop/yard.jpg`,
+    image: `${siteConfig.url}/images/workshop/workshop-yard.jpg`,
     logo: `${siteConfig.url}/images/logo.jpg`,
     foundingDate: String(siteConfig.foundedYear),
     hasMap: siteConfig.address.googleMapsUrl,

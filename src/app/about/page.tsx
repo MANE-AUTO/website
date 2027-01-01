@@ -351,7 +351,7 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-brand-border bg-brand-surface sm:aspect-[4/3]">
               <Image
-                src="/images/workshop/yard.jpg"
+                src="/images/workshop/workshop-yard.jpg"
                 alt="Musibau Azeez Nigeria Enterprises workshop yard in Yaba, Lagos with sedans, SUVs and staff buses being serviced"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
